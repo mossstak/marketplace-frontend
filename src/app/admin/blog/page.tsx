@@ -7,6 +7,7 @@ import { Newspaper, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { getRole, isLoggedIn } from '@/auth/auth'
 import { roleRedirect } from '@/auth/roleredirect'
 import { Button } from '@/components/ui/button'
+import { ConfirmDialog } from '@/components/ui/alert-dialog'
 import {
   createPost,
   deletePost,
@@ -35,7 +36,7 @@ const errorMessage = (e: unknown, fallback: string) => {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40'
+  'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function AdminBlogPage() {
   const router = useRouter()
@@ -47,6 +48,7 @@ export default function AdminBlogPage() {
 
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
+  const [pendingDelete, setPendingDelete] = useState<BlogPost | null>(null)
   const [error, setError] = useState('')
   const [formOpen, setFormOpen] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -128,7 +130,6 @@ export default function AdminBlogPage() {
   }
 
   const handleDelete = async (post: BlogPost) => {
-    if (!confirm(`Delete "${post.title}"? This cannot be undone.`)) return
     try {
       setDeletingId(post.id)
       await deletePost(post.id)
@@ -145,14 +146,14 @@ export default function AdminBlogPage() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }))
 
-  if (!isAdmin) return <div className="p-6">Loading...</div>
+  if (!isAdmin) return <div role="status" className="p-6 text-sm text-muted-foreground">Loading…</div>
 
   return (
     <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Newspaper className="h-6 w-6 text-amber-500" /> Blog Posts
+          <h1 className="text-3xl sm:text-4xl text-foreground flex items-center gap-2">
+            <Newspaper className="size-6 text-cherry" /> Blog Posts
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Create, edit and remove blog posts.</p>
         </div>
@@ -164,10 +165,10 @@ export default function AdminBlogPage() {
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4"
+          className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="text-xl text-foreground">
               {editingId ? 'Edit Post' : 'Create Post'}
             </h2>
             <Button type="button" variant="ghost" size="icon" onClick={closeForm} aria-label="Close">
@@ -213,20 +214,20 @@ export default function AdminBlogPage() {
               Cancel
             </Button>
             <Button type="submit" disabled={saving}>
-              {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Post'}
+              {saving ? 'Saving…' : editingId ? 'Save Changes' : 'Create Post'}
             </Button>
           </div>
         </form>
       )}
 
       {loading ? (
-        <p className="text-muted-foreground">Loading posts...</p>
+        <p className="text-muted-foreground">Loading posts…</p>
       ) : error ? (
         <p className="text-destructive">{error}</p>
       ) : posts.length === 0 ? (
         <p className="text-muted-foreground">No posts yet.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-border">
+        <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-left text-muted-foreground">
               <tr>
@@ -241,7 +242,7 @@ export default function AdminBlogPage() {
                 <tr key={post.id} className="hover:bg-muted/30">
                   <td className="px-4 py-3 font-medium text-foreground">{post.title}</td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                    <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-cherry/10 text-cherry border border-cherry/30">
                       {post.category}
                     </span>
                   </td>
@@ -257,9 +258,9 @@ export default function AdminBlogPage() {
                         size="sm"
                         variant="destructive"
                         disabled={deletingId === post.id}
-                        onClick={() => handleDelete(post)}
+                        onClick={() => setPendingDelete(post)}
                       >
-                        <Trash2 /> {deletingId === post.id ? 'Deleting...' : 'Delete'}
+                        <Trash2 /> {deletingId === post.id ? 'Deleting…' : 'Delete'}
                       </Button>
                     </div>
                   </td>
@@ -269,6 +270,14 @@ export default function AdminBlogPage() {
           </table>
         </div>
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        onOpenChange={(open) => !open && setPendingDelete(null)}
+        title={`Delete "${pendingDelete?.title ?? ''}"?`}
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        onConfirm={() => pendingDelete && handleDelete(pendingDelete)}
+      />
     </div>
   )
 }

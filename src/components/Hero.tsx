@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { Loader2, ShoppingBag, Store } from 'lucide-react'
+import { Coffee, Loader2, ShoppingBag, Store } from 'lucide-react'
 import { api } from '@/api/api'
 import { useCart, type CartProduct } from '@/context/CartContext'
 import type { RoasterDetails } from '@/types/roaster'
@@ -86,46 +86,51 @@ const Hero = () => {
     : '/roaster'
 
   return (
-    <section className="text-foreground transition-colors duration-200">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden bg-accent text-foreground transition-colors duration-200 border-b border-border">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
         {/* Left Column: Heading & CTAs */}
         <div>
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-primary dark:text-foreground leading-[1.08]">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-cherry leading-[0.98]">
             Find your next <br className="hidden sm:inline" />
             favourite coffee.
           </h1>
 
-          <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-muted-foreground font-normal">
+          <p className="mt-6 max-w-md text-base sm:text-lg leading-relaxed text-muted-foreground text-pretty">
             Browse independent roasters, discover artisan micro-lots, and order
             beans freshly roasted to order.
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+          <div className="mt-8 flex md:flex-wrap gap-3">
             <Link
-              href="/roaster"
-              className="inline-flex items-center justify-center rounded-xl border border-border bg-card text-foreground px-6 py-3.5 text-sm font-medium tracking-wide shadow-xs transition-all hover:bg-muted hover:border-primary/40 hover:text-primary dark:hover:text-foreground hover:shadow-sm active:scale-98"
+              href="/shop"
+              className="group inline-flex h-11 items-center justify-center rounded-lg px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
             >
-              Explore roasters
+              <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
+                View All Products
+              </span>
             </Link>
 
             <Link
-              href="/shop"
-              className="inline-flex items-center justify-center rounded-xl border border-border bg-card text-foreground px-6 py-3.5 text-sm font-medium tracking-wide shadow-xs transition-all hover:bg-muted hover:border-primary/40 hover:text-primary dark:hover:text-foreground hover:shadow-sm active:scale-98"
+              href="/roaster"
+              className="group inline-flex h-11 items-center justify-center rounded-lg px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
             >
-              View All Products
+              <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
+                Explore roasters
+              </span>
             </Link>
           </div>
         </div>
 
         {/* Right Column: Featured Coffee Showcase Card */}
         <div className="w-full">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-lg dark:shadow-2xl sm:p-6 transition-colors">
+          <div className="relative overflow-hidden rounded-lg border border-foreground/15 bg-card p-5 shadow-xl sm:p-6 transition-colors">
             {/* Top Bar / Badging */}
-            <div className="mb-4 flex items-center justify-between border-b border-border/80 pb-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-700 dark:text-amber-400 uppercase">
-                ☕ Coffee of the Week
+            <div className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 flex items-center justify-between border-b border-dashed border-foreground/25 bg-muted px-5 py-3 sm:px-6">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-cherry">
+                <Coffee aria-hidden="true" className="size-4" /> Coffee of the
+                Week
               </span>
-              <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <span className="rounded-sm border border-foreground/20 px-2 py-0.5 text-xs font-semibold text-foreground">
                 Staff Pick
               </span>
             </div>
@@ -133,16 +138,25 @@ const Hero = () => {
             {/* Showcase Content */}
             {loading ? (
               <div className="flex h-56 items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                <Loader2 className="size-8 animate-spin text-muted-foreground" />
               </div>
             ) : error ? (
-              <div className="flex h-56 items-center justify-center text-sm text-destructive">
-                {error}
+              <div
+                role="status"
+                className="flex h-56 flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground"
+              >
+                <p>This week&apos;s coffee couldn&apos;t load right now.</p>
+                <Link
+                  href="/shop"
+                  className="font-semibold text-cherry underline-offset-4 hover:underline"
+                >
+                  Browse all coffees
+                </Link>
               </div>
             ) : featuredProduct ? (
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 {/* Coffee Thumbnail */}
-                <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-2xl bg-muted sm:w-44 border border-border/50">
+                <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-md bg-muted sm:aspect-square sm:w-44">
                   <Image
                     src={
                       (featuredProduct as any)?.images?.[0]?.imageUrl ||
@@ -163,19 +177,19 @@ const Hero = () => {
                     {/* Roaster Tag & Link */}
                     <Link
                       href={roasterLink}
-                      className="group inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-400 transition hover:underline"
+                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-cherry transition hover:underline"
                     >
-                      <Store className="h-3.5 w-3.5" />
+                      <Store className="size-3.5" />
                       <span>Roasted by {roasterName}</span>
                     </Link>
 
                     {/* Product Name */}
-                    <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
+                    <h2 className="mt-1.5 text-3xl font-bold text-foreground sm:text-4xl">
                       {featuredProduct.productName}
                     </h2>
 
                     {/* Description */}
-                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground sm:text-sm">
+                    <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                       {(featuredProduct as any)?.productDescription ||
                         featuredProduct.description ||
                         'Single-origin roast with balanced acidity and deep tasting notes.'}
@@ -184,7 +198,7 @@ const Hero = () => {
 
                   {/* Price */}
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-primary dark:text-amber-400">
+                    <span className="text-3xl sm:text-4xl font-bold tabular-nums text-cherry">
                       £
                       {Number(
                         (featuredProduct as any)?.variants?.[0]?.price ??
@@ -192,7 +206,7 @@ const Hero = () => {
                           0,
                       ).toFixed(2)}
                     </span>
-                    <span className="text-xs text-muted-foreground">/ bag</span>
+                    <span className="text-sm text-muted-foreground">/ bag</span>
                   </div>
 
                   {/* CTA Actions */}
@@ -205,15 +219,15 @@ const Hero = () => {
                         roasterInfo?.userId
                       const isOwner = Boolean(
                         currentUserId &&
-                          featuredSellerId &&
-                          currentUserId === featuredSellerId,
+                        featuredSellerId &&
+                        currentUserId === featuredSellerId,
                       )
 
                       if (isOwner) {
                         return (
                           <Link
                             href="/seller/dashboard"
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-amber-600 hover:bg-amber-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition"
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary hover:bg-primary/90 h-11 px-4 text-sm font-bold text-primary-foreground transition"
                           >
                             Your Listing (Dashboard)
                           </Link>
@@ -229,7 +243,9 @@ const Hero = () => {
                             addToCart(
                               {
                                 productId: Number(featuredProduct.id),
-                                productName: String(featuredProduct.productName),
+                                productName: String(
+                                  featuredProduct.productName,
+                                ),
                                 sellerId:
                                   (featuredProduct as any)?.sellerId ||
                                   (featuredProduct as any)?.userId ||
@@ -252,16 +268,16 @@ const Hero = () => {
                               1,
                             )
                           }}
-                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary/90 px-4 py-2.5 text-xs font-bold text-primary-foreground shadow-xs transition cursor-pointer"
+                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary hover:bg-primary/90 h-11 px-4 text-sm font-bold text-primary-foreground transition-colors cursor-pointer active:translate-y-px"
                         >
-                          <ShoppingBag className="h-4 w-4" /> Quick Add
+                          <ShoppingBag className="size-4" /> Quick Add
                         </button>
                       )
                     })()}
 
                     <Link
                       href={`/shop/${featuredProduct.id}`}
-                      className="inline-flex items-center justify-center rounded-lg border border-border bg-muted/40 px-4 py-2.5 text-xs font-semibold text-foreground transition hover:bg-muted"
+                      className="inline-flex items-center justify-center h-11 rounded-md border border-foreground/25 px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
                     >
                       Details
                     </Link>

@@ -11,7 +11,7 @@ export default function PayoutsRedirectPage() {
   }, [router])
 
   return (
-    <div className="p-8 text-center text-sm text-stone-500">
+    <div className="p-8 text-center text-sm text-muted-foreground">
       Redirecting to Payouts dashboard...
     </div>
   )

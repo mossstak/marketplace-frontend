@@ -30,10 +30,10 @@ export function PrimaryImageSelector({
             <label
               key={`existing:${img.id}`}
               className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-xs font-medium cursor-pointer transition ${
-                primaryImageChoice === `existing:${img.id}`
-                  ? 'border-amber-600 dark:border-amber-400 bg-amber-500/15 text-foreground ring-1 ring-amber-500/40 shadow-xs'
-                  : 'border-border bg-card hover:bg-muted/60 text-foreground shadow-2xs'
-              }`}
+ primaryImageChoice === `existing:${img.id}`
+ ? 'border-cherry/30 bg-cherry/10 text-foreground ring-1 ring-ring shadow-xs'
+ : 'border-border bg-card hover:bg-muted/60 text-foreground shadow-2xs'
+ }`}
             >
               <input
                 type="radio"
@@ -50,10 +50,10 @@ export function PrimaryImageSelector({
           <label
             key={`new:${file.name}-${index}`}
             className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-xs font-medium cursor-pointer transition ${
-              primaryImageChoice === `new:${index}`
-                ? 'border-amber-600 dark:border-amber-400 bg-amber-500/15 text-foreground ring-1 ring-amber-500/40 shadow-xs'
-                : 'border-border bg-card hover:bg-muted/60 text-foreground shadow-2xs'
-            }`}
+ primaryImageChoice === `new:${index}`
+ ? 'border-cherry/30 bg-cherry/10 text-foreground ring-1 ring-ring shadow-xs'
+ : 'border-border bg-card hover:bg-muted/60 text-foreground shadow-2xs'
+ }`}
           >
             <input
               type="radio"

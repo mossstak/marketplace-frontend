@@ -5,6 +5,7 @@ import Image from 'next/image'
 import axios from 'axios'
 import { Camera, Trash2, Loader2, CheckCircle2, AlertCircle, UploadCloud } from 'lucide-react'
 import { api } from '@/api/api'
+import { ConfirmDialog } from '@/components/ui/alert-dialog'
 
 interface ProfileImageUploaderProps {
   currentImageUrl?: string | null
@@ -22,6 +23,7 @@ export default function ProfileImageUploader({
   const [imageUrl, setImageUrl] = useState<string | null>(currentImageUrl ?? null)
   const [uploading, setUploading] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [confirmRemove, setConfirmRemove] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -115,8 +117,6 @@ export default function ProfileImageUploader({
   }
 
   const handleRemoveImage = async () => {
-    if (!window.confirm('Are you sure you want to remove your profile picture?')) return
-
     try {
       setDeleting(true)
       setErrorMessage(null)
@@ -144,11 +144,11 @@ export default function ProfileImageUploader({
   const activeDisplayUrl = previewUrl || imageUrl
 
   return (
-    <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-xs">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
         {/* Avatar Display */}
         <div className="relative group shrink-0">
-          <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white dark:border-zinc-800 shadow-md ring-2 ring-amber-500/30 bg-stone-100 dark:bg-zinc-800 flex items-center justify-center">
+          <div className="relative size-28 rounded-full overflow-hidden border-4 border-white shadow-md ring-2 ring-ring bg-muted flex items-center justify-center">
             {activeDisplayUrl ? (
               <Image
                 src={activeDisplayUrl}
@@ -158,7 +158,7 @@ export default function ProfileImageUploader({
                 sizes="112px"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-amber-600 via-amber-700 to-amber-950 text-white flex items-center justify-center font-bold text-3xl">
+              <div className="size-full bg-cherry text-background font-display flex items-center justify-center font-bold text-3xl">
                 {initials}
               </div>
             )}
@@ -166,8 +166,8 @@ export default function ProfileImageUploader({
             {/* Uploading Overlay */}
             {uploading && (
               <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex flex-col items-center justify-center text-white">
-                <Loader2 className="h-6 w-6 animate-spin text-amber-400 mb-1" />
-                <span className="text-[10px] font-semibold">Uploading...</span>
+                <Loader2 className="size-6 animate-spin text-cherry mb-1" />
+                <span className="text-sm font-semibold">Uploading…</span>
               </div>
             )}
           </div>
@@ -177,11 +177,11 @@ export default function ProfileImageUploader({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading || deleting}
-            className="absolute bottom-0 right-0 p-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white shadow-md border-2 border-white dark:border-zinc-900 transition hover:scale-105 cursor-pointer disabled:opacity-50"
+            className="absolute bottom-0 right-0 p-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md border-2 border-white transition hover:scale-105 cursor-pointer disabled:opacity-50"
             title="Upload new image"
             aria-label="Upload new image"
           >
-            <Camera className="h-4 w-4" />
+            <Camera className="size-4" />
           </button>
         </div>
 
@@ -189,7 +189,7 @@ export default function ProfileImageUploader({
         <div className="flex-1 text-center sm:text-left space-y-2">
           <div>
             <h3 className="text-base font-bold text-foreground">Profile Picture</h3>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Upload a clear photo to personalize your account across the marketplace.
             </p>
           </div>
@@ -208,16 +208,16 @@ export default function ProfileImageUploader({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading || deleting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
             >
               {uploading ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  Uploading...
+                  <Loader2 className="size-3.5 animate-spin" />
+                  Uploading…
                 </>
               ) : (
                 <>
-                  <UploadCloud className="h-3.5 w-3.5" />
+                  <UploadCloud className="size-3.5" />
                   Choose New Photo
                 </>
               )}
@@ -226,21 +226,21 @@ export default function ProfileImageUploader({
             {imageUrl && (
               <button
                 type="button"
-                onClick={handleRemoveImage}
+                onClick={() => setConfirmRemove(true)}
                 disabled={uploading || deleting}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 text-xs font-medium transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-destructive/30 text-destructive hover:bg-destructive/10 text-sm font-medium transition cursor-pointer disabled:opacity-50"
               >
                 {deleting ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="size-3.5 animate-spin" />
                 ) : (
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="size-3.5" />
                 )}
                 Remove
               </button>
             )}
           </div>
 
-          <p className="text-[11px] text-stone-400 dark:text-stone-500">
+          <p className="text-sm text-muted-foreground">
             JPG, PNG, or WEBP up to 5MB. Square aspect ratio recommended.
           </p>
         </div>
@@ -248,18 +248,26 @@ export default function ProfileImageUploader({
 
       {/* Notifications */}
       {successMessage && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs text-emerald-700 dark:text-emerald-400 animate-in fade-in">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <div className="mt-4 flex items-center gap-2 rounded-lg bg-success/10 border border-success/30 p-3 text-sm text-success animate-in fade-in">
+          <CheckCircle2 className="size-4 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-xs text-red-700 dark:text-red-400 animate-in fade-in">
-          <AlertCircle className="h-4 w-4 shrink-0" />
+        <div className="mt-4 flex items-center gap-2 rounded-lg bg-destructive/10 border border-destructive/30 p-3 text-sm text-destructive animate-in fade-in">
+          <AlertCircle className="size-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmRemove}
+        onOpenChange={setConfirmRemove}
+        title="Remove your profile picture?"
+        confirmLabel="Remove"
+        onConfirm={handleRemoveImage}
+      />
     </div>
   )
 }

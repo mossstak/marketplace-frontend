@@ -34,7 +34,7 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
     }
   }, [router, authSnapshot])
 
-  if (!isAdmin) return <div className="p-6">Loading dashboard...</div>
+  if (!isAdmin) return <div role="status" className="p-6 text-sm text-muted-foreground">Loading dashboard…</div>
   return (
     <div>
       <DashboardPage
@@ -42,19 +42,19 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
           <div className="space-y-1">
             <Link
               href="/admin/dashboard/view-users"
-              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname === '/admin/dashboard/view-users' ? 'bg-amber-500/15 text-amber-950 dark:text-amber-200 font-bold border border-amber-500/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
+              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname === '/admin/dashboard/view-users' ? 'bg-cherry/10 text-cherry font-bold border border-cherry/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
             >
               View Users
             </Link>
             <Link
               href="/admin/dashboard/verify-roasters"
-              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname === '/admin/dashboard/verify-roasters' ? 'bg-amber-500/15 text-amber-950 dark:text-amber-200 font-bold border border-amber-500/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
+              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname === '/admin/dashboard/verify-roasters' ? 'bg-cherry/10 text-cherry font-bold border border-cherry/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
             >
               Verify Roasters
             </Link>
             <Link
               href="/admin/dashboard/orders"
-              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname.startsWith('/admin/dashboard/orders') ? 'bg-amber-500/15 text-amber-950 dark:text-amber-200 font-bold border border-amber-500/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
+              className={`block rounded-lg px-3 py-2 text-sm transition ${pathname.startsWith('/admin/dashboard/orders') ? 'bg-cherry/10 text-cherry font-bold border border-cherry/30 shadow-xs' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
             >
               Orders & Refunds
             </Link>

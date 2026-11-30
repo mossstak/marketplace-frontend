@@ -86,11 +86,11 @@ export default function SellerProfilePage() {
   if (loading) return <div className="p-6 text-muted-foreground">Loading profile…</div>
 
   return (
-    <div className="p-4 sm:p-6 max-w-3xl w-full mx-auto bg-card text-card-foreground border border-border rounded-2xl shadow-xs space-y-6">
+    <div className="p-4 sm:p-6 max-w-3xl w-full mx-auto bg-card text-card-foreground border border-border rounded-xl shadow-xs space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground">Roaster Profile</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+          <h1 className="text-3xl sm:text-4xl text-foreground">Roaster Profile</h1>
+          <p className="text-base text-muted-foreground mt-0.5">
             Manage your roastery public storefront information.
           </p>
         </div>
@@ -113,24 +113,24 @@ export default function SellerProfilePage() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-sm font-medium">
+        <div className="p-3.5 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive text-sm font-medium">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="p-3.5 rounded-xl border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 text-sm font-medium">
+        <div className="p-3.5 rounded-xl border border-success/30 bg-success/10 text-success text-sm font-medium">
           {success}
         </div>
       )}
 
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold mb-1 text-foreground">
+          <label className="block text-sm font-semibold mb-1 text-foreground">
             Company name *
           </label>
           <input
-            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition disabled:opacity-60 disabled:bg-muted/50"
+            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition disabled:opacity-60 disabled:bg-muted/50"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Blue Fox Coffee"
@@ -139,9 +139,9 @@ export default function SellerProfilePage() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold mb-1 text-foreground">Bio</label>
+          <label className="block text-sm font-semibold mb-1 text-foreground">Bio</label>
           <textarea
-            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-27.5 transition disabled:opacity-60 disabled:bg-muted/50"
+            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring min-h-27.5 transition disabled:opacity-60 disabled:bg-muted/50"
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             placeholder="Tell customers about your roastery…"
@@ -151,9 +151,9 @@ export default function SellerProfilePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold mb-1 text-foreground">City</label>
+            <label className="block text-sm font-semibold mb-1 text-foreground">City</label>
             <input
-              className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition disabled:opacity-60 disabled:bg-muted/50"
+              className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition disabled:opacity-60 disabled:bg-muted/50"
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="London"
@@ -162,9 +162,9 @@ export default function SellerProfilePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-foreground">Country</label>
+            <label className="block text-sm font-semibold mb-1 text-foreground">Country</label>
             <input
-              className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition disabled:opacity-60 disabled:bg-muted/50"
+              className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition disabled:opacity-60 disabled:bg-muted/50"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="UK"
@@ -174,9 +174,9 @@ export default function SellerProfilePage() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold mb-1 text-foreground">Website</label>
+          <label className="block text-sm font-semibold mb-1 text-foreground">Website</label>
           <input
-            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition disabled:opacity-60 disabled:bg-muted/50"
+            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition disabled:opacity-60 disabled:bg-muted/50"
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
             placeholder="https://yourroastery.com"
@@ -185,9 +185,9 @@ export default function SellerProfilePage() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold mb-1 text-foreground">Instagram</label>
+          <label className="block text-sm font-semibold mb-1 text-foreground">Instagram</label>
           <input
-            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition disabled:opacity-60 disabled:bg-muted/50"
+            className="w-full rounded-lg border border-input bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition disabled:opacity-60 disabled:bg-muted/50"
             value={instagramUrl}
             onChange={(e) => setInstagramUrl(e.target.value)}
             placeholder="https://instagram.com/yourroastery"

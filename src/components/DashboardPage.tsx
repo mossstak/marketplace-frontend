@@ -13,25 +13,25 @@ const DashboardPage = ({ sidebar, children }: DashboardPageProps) => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-secondary text-foreground">
+    <div className="min-h-dvh bg-secondary text-foreground">
       {/* Mobile Dashboard Sub-Header */}
       <div className="md:hidden flex items-center justify-between px-4 py-2.5 border-b border-border bg-card">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="text-sm font-semibold text-foreground">
           Dashboard Menu
         </span>
         <button
           type="button"
           onClick={() => setMobileNavOpen((prev) => !prev)}
-          className="flex items-center gap-1.5 text-xs bg-muted hover:bg-muted/80 px-3 py-1.5 rounded-lg text-foreground transition font-medium"
+          className="flex h-10 items-center gap-1.5 text-sm bg-muted hover:bg-accent px-3 rounded-lg text-foreground transition-colors font-semibold"
           aria-expanded={mobileNavOpen}
         >
           {mobileNavOpen ? (
             <>
-              <X className="h-3.5 w-3.5" /> Close
+              <X aria-hidden="true" className="size-4" /> Close
             </>
           ) : (
             <>
-              <Menu className="h-3.5 w-3.5" /> Navigation
+              <Menu aria-hidden="true" className="size-4" /> Navigation
             </>
           )}
         </button>
@@ -46,14 +46,14 @@ const DashboardPage = ({ sidebar, children }: DashboardPageProps) => {
         </div>
       )}
 
-      <div className="flex flex-col md:flex-row min-h-screen">
+      <div className="flex flex-col md:flex-row min-h-dvh">
         {/* Desktop Sticky Sidebar */}
-        <aside className="hidden md:block sticky top-0 h-screen w-64 shrink-0 bg-card border-r border-border p-4">
+        <aside className="hidden md:block sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-y-auto w-64 shrink-0 bg-card border-r border-border p-4">
           {sidebar}
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-4 sm:p-6 min-w-0">{children}</main>
+        <div className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">{children}</div>
       </div>
     </div>
   )

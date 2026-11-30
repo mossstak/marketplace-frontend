@@ -4,11 +4,13 @@ import { api } from '@/api/api'
 import Link from 'next/link'
 import Image from 'next/image'
 import { type ProductDetails } from '@/types/product'
+import { ConfirmDialog } from '@/components/ui/alert-dialog'
 
 export default function SellerProducts() {
   const [products, setProducts] = useState<ProductDetails[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
   useEffect(() => {
     const load = async () => {
@@ -33,8 +35,6 @@ export default function SellerProducts() {
   }, [])
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this product?')) return
-
     try {
       await api.delete(`/Product/delete/${id}`)
       setProducts((prev) => prev.filter((product) => product.id !== id))
@@ -43,29 +43,37 @@ export default function SellerProducts() {
     }
   }
 
-  if (loading) return <div className="p-4 text-muted-foreground">Loading products...</div>
-  if (error) return <div className="p-4 text-red-700 dark:text-red-400 font-medium">{error}</div>
-  if (products.length === 0) return <div className="p-4 text-muted-foreground">No products yet.</div>
+  if (loading) return <div role="status" className="p-6 text-sm text-muted-foreground">Loading products…</div>
+  if (error) return <div className="p-4 text-destructive font-medium">{error}</div>
+  if (products.length === 0)
+    return (
+      <div className="p-4 text-muted-foreground">
+        No products yet.{' '}
+        <Link href="/seller/dashboard/create-products" className="font-medium text-cherry hover:underline">
+          Create your first product
+        </Link>
+      </div>
+    )
 
   return (
     <div className="flex flex-col space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Your Products</h1>
+        <h1 className="text-3xl sm:text-4xl text-foreground">Your Products</h1>
         <Link
           href="/seller/dashboard"
-          className="text-sm font-medium text-amber-600 dark:text-amber-400 hover:underline"
+          className="text-sm font-medium text-cherry hover:underline"
         >
           Back to Dashboard
         </Link>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card text-card-foreground shadow-xs">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card text-card-foreground shadow-xs">
         <table className="min-w-150 w-full divide-y text-justify divide-border text-sm">
           <thead className="bg-muted text-muted-foreground font-semibold text-center">
             <tr>
-              <th className="px-4 py-3 border-b border-border text-xs uppercase tracking-wider">Image</th>
-              <th className="px-4 py-3 border-b border-border text-xs uppercase tracking-wider">Name</th>
-              <th className="px-4 py-3 border-b border-border text-xs uppercase tracking-wider">Variants</th>
-              <th className="px-4 py-3 border-b border-border text-xs uppercase tracking-wider">Actions</th>
+              <th className="px-4 py-3 border-b border-border text-sm ">Image</th>
+              <th className="px-4 py-3 border-b border-border text-sm ">Name</th>
+              <th className="px-4 py-3 border-b border-border text-sm ">Variants</th>
+              <th className="px-4 py-3 border-b border-border text-sm ">Actions</th>
             </tr>
           </thead>
 
@@ -82,7 +90,7 @@ export default function SellerProducts() {
                       className="rounded-lg object-cover border border-border"
                     />
                   ) : (
-                    <div className="w-15 h-15 bg-muted rounded-lg flex items-center justify-center text-xs text-muted-foreground border border-border">
+                    <div className="size-15 bg-muted rounded-lg flex items-center justify-center text-sm text-muted-foreground border border-border">
                       No image
                     </div>
                   )}
@@ -93,7 +101,7 @@ export default function SellerProducts() {
                 </td>
 
                 <td className="px-4 py-3">
-                  <div className="text-xs bg-muted/40 rounded-xl p-2.5 min-w-50 border border-border">
+                  <div className="text-sm bg-muted/40 rounded-xl p-2.5 min-w-50 border border-border">
                     {/* Table Header */}
                     <div className="grid grid-cols-3 gap-2 font-semibold text-muted-foreground border-b border-border pb-1 mb-1">
                       <span>Weight</span>
@@ -111,8 +119,8 @@ export default function SellerProducts() {
                         <span className="text-center">
                           {variant.quantity ?? 0}
                         </span>
-                        <span className="text-right font-medium">
-                          £{variant.price ?? '—'}
+                        <span className="text-right font-semibold tabular-nums">
+                          {variant.price != null ? `£${Number(variant.price).toFixed(2)}` : '—'}
                         </span>
                       </div>
                     ))}
@@ -122,13 +130,13 @@ export default function SellerProducts() {
                   <div className="flex flex-col items-center justify-center w-full gap-2">
                     <Link
                       href={`/seller/dashboard/edit-products/${product.id}`}
-                      className="w-full text-center text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+                      className="w-full text-center text-sm font-semibold text-cherry hover:underline cursor-pointer"
                     >
                       Edit
                     </Link>
                     <button
-                      className="w-full text-center text-xs font-semibold text-red-600 dark:text-red-400 hover:underline cursor-pointer"
-                      onClick={() => handleDelete(product.id)}
+                      className="w-full text-center text-sm font-semibold text-destructive hover:underline cursor-pointer"
+                      onClick={() => setPendingDeleteId(product.id)}
                     >
                       Delete
                     </button>
@@ -139,6 +147,14 @@ export default function SellerProducts() {
           </tbody>
         </table>
       </div>
+      <ConfirmDialog
+        open={pendingDeleteId !== null}
+        onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        title="Delete this product?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        onConfirm={() => pendingDeleteId && handleDelete(pendingDeleteId)}
+      />
     </div>
   )
 }

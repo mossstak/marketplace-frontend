@@ -1,6 +1,8 @@
 'use client'
 
 import { Truck, X } from 'lucide-react'
+import { Dialog } from 'radix-ui'
+import { focusFirstField } from '@/lib/utils'
 
 export interface ShippingModalState {
   orderId: number
@@ -24,41 +26,53 @@ export function ShippingModal({
   onChange,
 }: ShippingModalProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md bg-card text-card-foreground border border-border rounded-2xl p-6 shadow-2xl space-y-4">
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Portal>
+    <Dialog.Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+      <Dialog.Content
+        aria-describedby={undefined}
+        onOpenAutoFocus={focusFirstField}
+        onPointerDownOutside={(e) => e.preventDefault()}
+        className="w-full max-w-md bg-card text-card-foreground border border-border rounded-xl p-6 shadow-2xl space-y-4"
+      >
         <div className="flex items-center justify-between border-b border-border pb-3">
-          <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-            <Truck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" /> Mark Package #{modal.orderId} as Shipped
-          </h3>
-          <button type="button" onClick={onClose} className="text-muted-foreground hover:text-foreground">
-            <X className="h-5 w-5" />
+          <Dialog.Title className="text-xl text-foreground flex items-center gap-2">
+            <Truck className="size-5 text-success" /> Mark Package #{modal.orderId} as Shipped
+          </Dialog.Title>
+          <button type="button" onClick={onClose} aria-label="Close" className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground transition-colors">
+            <X aria-hidden="true" className="size-5" />
           </button>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4 text-sm">
           <div>
-            <label className="block text-xs font-semibold text-foreground mb-1">
+            <label htmlFor="shipping-carrier" className="block text-sm font-semibold text-foreground mb-1">
               Shipping Carrier
             </label>
             <input
+              id="shipping-carrier"
+              required
+              maxLength={60}
               type="text"
               value={modal.carrier}
               onChange={(e) => onChange({ ...modal, carrier: e.target.value })}
               placeholder="e.g. Royal Mail, DPD, Evri, DHL"
-              className="w-full px-3 py-2 bg-background border border-input rounded-lg text-foreground text-xs placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+              className="w-full h-11 px-3 bg-card border border-input rounded-md text-foreground text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-foreground mb-1">
+            <label htmlFor="shipping-tracking" className="block text-sm font-semibold text-foreground mb-1">
               Tracking Number (Optional)
             </label>
             <input
+              id="shipping-tracking"
+              maxLength={60}
               type="text"
               value={modal.trackingNumber}
               onChange={(e) => onChange({ ...modal, trackingNumber: e.target.value })}
               placeholder="e.g. GB123456789"
-              className="w-full px-3 py-2 bg-background border border-input rounded-lg text-foreground text-xs placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono transition"
+              className="w-full h-11 px-3 bg-card border border-input rounded-md text-foreground text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring font-mono transition"
             />
           </div>
 
@@ -66,20 +80,22 @@ export function ShippingModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-xs font-semibold border border-border bg-muted hover:bg-muted/80 text-foreground transition"
+              className="px-4 py-2 rounded-lg text-sm font-semibold border border-border bg-muted hover:bg-muted/80 text-foreground transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-success hover:bg-success/90 text-background transition disabled:opacity-50"
             >
-              {submitting ? 'Updating...' : 'Confirm Shipment'}
+              {submitting ? 'Updating…' : 'Confirm Shipment'}
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </Dialog.Content>
+    </Dialog.Overlay>
+    </Dialog.Portal>
+    </Dialog.Root>
   )
 }

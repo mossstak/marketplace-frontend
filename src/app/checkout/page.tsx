@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/context/CartContext'
 import { api } from '@/api/api'
-import { getUserId } from '@/auth/auth'
+import { getUserId, isLoggedIn } from '@/auth/auth'
 import StripeCheckoutWrapper from '@/components/StripeCheckoutForm'
 
 export default function CheckoutPage() {
@@ -13,6 +14,8 @@ export default function CheckoutPage() {
   const [clientSecret, setClientSecret] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Orders can only be placed by a signed-in buyer, so payment is gated behind login
+  const [needsLogin, setNeedsLogin] = useState(false)
 
   // ADDED: State to hold the address from the Stripe Address Element
   const [shippingAddress, setShippingAddress] = useState<any>(null)
@@ -45,6 +48,10 @@ export default function CheckoutPage() {
       return
     }
     if (initializedSignatureRef.current === cartSignature) return
+    if (!isLoggedIn()) {
+      setNeedsLogin(true)
+      return
+    }
     initializedSignatureRef.current = cartSignature
 
     const initPaymentIntent = async () => {
@@ -73,6 +80,21 @@ export default function CheckoutPage() {
           return
         }
 
+
+        // Each payment goes to a single roaster, so a mixed cart must be split before paying
+        const roasterKeys = new Set(
+          cart.map((i) => i.sellerId ?? String(i.roasterProfileId ?? '')),
+        )
+        if (roasterKeys.size > 1) {
+          const names = Array.from(
+            new Set(cart.map((i) => i.roasterName).filter(Boolean)),
+          )
+          setError(
+            `Your cart has coffee from ${names.length > 1 ? names.join(' and ') : 'more than one roaster'}. Each roaster is paid separately, so please check out one roaster at a time: remove the other roaster's items from your cart, pay, then add them back.`,
+          )
+          setLoading(false)
+          return
+        }
 
         const roasterProfileId =
           cart.find(
@@ -174,45 +196,77 @@ export default function CheckoutPage() {
 
   if (cart.length === 0) {
     return (
-      <div className="max-w-md mx-auto py-12 px-4 text-center">
-        <h2 className="text-xl font-bold">Your cart is empty</h2>
-        <p className="text-stone-500 mt-2 text-sm">
+      <div className="max-w-md mx-auto py-16 px-4 text-center">
+        <h1 className="text-3xl sm:text-4xl text-foreground">Your cart is empty</h1>
+        <p className="text-muted-foreground mt-2 text-base">
           Add items before checking out.
         </p>
+        <Link
+          href="/shop"
+          className="mt-8 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-primary/90"
+        >
+          Browse coffees
+        </Link>
+      </div>
+    )
+  }
+
+  if (needsLogin) {
+    return (
+      <div className="max-w-md mx-auto py-16 px-4 text-center">
+        <h1 className="text-3xl sm:text-4xl text-foreground">Log in to check out</h1>
+        <p className="text-muted-foreground mt-2 text-base text-pretty">
+          Your cart is saved. Log in or create a buyer account so we can attach
+          your order and send you shipping updates.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/login?next=/checkout"
+            className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
+          >
+            Log in
+          </Link>
+          <Link
+            href="/register"
+            className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
+          >
+            Create account
+          </Link>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="max-w-xl mx-auto py-10 px-4">
-      <h1 className="text-2xl font-bold mb-6">Complete Checkout</h1>
+    <div className="max-w-3xl mx-auto py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <h1 className="text-3xl sm:text-4xl text-foreground mb-8">Complete Checkout</h1>
 
       {/* Order Summary Box */}
-      <div className="p-4 sm:p-5 rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 mb-6 space-y-4">
-        <div className="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-3">
-          <h2 className="font-semibold text-sm text-stone-900 dark:text-stone-100">
+      <div className="p-4 sm:p-5 rounded-xl border border-border bg-card mb-6 space-y-4">
+        <div className="flex justify-between items-center border-b border-border pb-3">
+          <h2 className="text-xl text-foreground">
             Order Summary ({cart.reduce((s, i) => s + i.quantity, 0)}{' '}
             {cart.reduce((s, i) => s + i.quantity, 0) === 1 ? 'item' : 'items'})
           </h2>
-          <span className="font-bold text-base text-stone-900 dark:text-stone-100">
+          <span className="text-lg font-bold tabular-nums text-cherry">
             £{totalPrice.toFixed(2)}
           </span>
         </div>
 
-        <div className="divide-y divide-black/5 dark:divide-white/5 space-y-3">
+        <div className="divide-y divide-border space-y-3">
           {cart.map((item) => (
             <div
               key={item.variant.variantId}
               className="flex justify-between items-start pt-3 first:pt-0 text-sm"
             >
               <div className="flex flex-col pr-4 min-w-0">
-                <span className="font-medium text-stone-900 dark:text-stone-100 truncate">
+                <span className="font-medium text-foreground truncate">
                   {item.productName}
                 </span>
 
-                <div className="flex items-center gap-2 mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                <div className="flex flex-wrap items-center gap-x-2 mt-0.5 text-sm text-muted-foreground">
                   {item.roasterName && (
-                    <span className="font-medium text-amber-600 dark:text-amber-400">
+                    <span className="font-medium text-cherry ">
                       {item.roasterName}
                     </span>
                   )}
@@ -223,7 +277,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <span className="font-medium text-stone-900 dark:text-stone-100 whitespace-nowrap text-right">
+              <span className="font-semibold tabular-nums text-foreground whitespace-nowrap text-right">
                 £{((item.variant?.price ?? 0) * item.quantity).toFixed(2)}
               </span>
             </div>
@@ -232,17 +286,17 @@ export default function CheckoutPage() {
       </div>
 
       {error && (
-        <div className="mb-4 text-sm text-red-500 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 p-3 rounded-lg">
+        <div className="mb-4 text-sm text-destructive bg-destructive/10 border border-destructive/30 p-3 rounded-lg" role="alert">
           {error}
         </div>
       )}
 
       {loading && (
-        <p className="text-sm text-stone-500">Preparing payment form...</p>
+        <p className="text-sm text-muted-foreground">Preparing payment form…</p>
       )}
 
       {clientSecret && (
-        <div className="p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-sm">
+        <div className="p-6 rounded-xl border border-border bg-card shadow-xs">
           <StripeCheckoutWrapper
             clientSecret={clientSecret}
             onSuccess={handlePaymentSuccess}

@@ -78,15 +78,15 @@ export default async function Page({
   if (!roaster) {
     return (
       <div className="container mx-auto max-w-2xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold">Roaster Not Found</h1>
-        <p className="mt-2 text-sm text-gray-500">
+        <h1 className="text-4xl font-bold">Roaster Not Found</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           We couldn&apos;t find the roaster profile you were looking for.
         </p>
         <Link
           href="/roaster"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-black px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-black"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 "
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Roasters
+          <ArrowLeft aria-hidden="true" className="size-4" /> Back to Roasters
         </Link>
       </div>
     )
@@ -98,27 +98,27 @@ export default async function Page({
     : []
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Link
         href="/roaster"
-        className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
+        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to all roasters
+        <ArrowLeft className="size-4" /> Back to all roasters
       </Link>
 
       {/* Roaster Profile Header */}
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-8">
+      <div className="rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl text-foreground break-words">
                 {roaster.companyName ?? 'Unnamed Roaster'}
               </h1>
             </div>
 
             {location && (
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
-                <MapPin className="h-4 w-4" />
+              <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
+                <MapPin aria-hidden="true" className="size-4" />
                 {location}
               </p>
             )}
@@ -126,18 +126,18 @@ export default async function Page({
         </div>
 
         {roaster.bio && (
-          <div className="mt-6 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <div className="mt-6 border-t border-border pt-6">
+            <h2 className="text-xl text-foreground">
               About
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <p className="mt-2 max-w-prose text-base leading-relaxed text-foreground text-pretty">
               {roaster.bio}
             </p>
           </div>
         )}
 
         {(roaster.websiteUrl || roaster.instagramUrl) && (
-          <div className="mt-6 flex flex-wrap gap-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
+          <div className="mt-6 flex flex-wrap gap-4 border-t border-border pt-6">
             {roaster.websiteUrl && (
               <a
                 href={
@@ -147,9 +147,9 @@ export default async function Page({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-secondary px-4 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
               >
-                <Globe className="h-4 w-4" />
+                <Globe aria-hidden="true" className="size-4" />
                 Website
               </a>
             )}
@@ -163,9 +163,9 @@ export default async function Page({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-secondary px-4 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
               >
-                <Instagram className="h-4 w-4" />
+                <Instagram aria-hidden="true" className="size-4" />
                 Instagram
               </a>
             )}
@@ -174,17 +174,17 @@ export default async function Page({
       </div>
 
       {/* Available Coffees / Products Section */}
-      <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-8">
-        <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">
+      <div className="mt-10 rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8">
+        <h2 className="text-xl text-foreground mb-6">
           Our Coffee
         </h2>
 
         {products.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 text-center text-sm text-zinc-500">
+          <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             No coffees listed by this roaster yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((item) => {
               const primaryImage =
                 (item.images ?? []).find((img) => img.isPrimary && img.imageUrl)
@@ -202,31 +202,31 @@ export default async function Page({
 
               return (
                 <Card
-                  className="w-full max-w-sm rounded-xl border p-0 border-gray-300 dark:border-zinc-700 flex flex-col justify-between overflow-hidden hover:shadow-sm/50 hover:shadow-black/50 hover:duration-300"
+                  className="group w-full rounded-lg border p-0 border-border flex flex-col justify-between overflow-hidden shadow-xs transition hover:shadow-md hover:border-foreground/30"
                   key={productId ?? name}
                 >
                   {productId !== undefined ? (
                     <Link href={`/shop/${productId}`}>
                       <div>
                         {/* Product Image Preview */}
-                        <div className="relative aspect-square w-full mb-4 overflow-hidden bg-stone-100 dark:bg-zinc-800 dark:border-zinc-700">
+                        <div className="relative aspect-square w-full mb-4 overflow-hidden bg-muted ">
                           <Image
                             src={primaryImage ?? 'https://placehold.co/400/png'}
                             alt={name}
                             fill
-                            className="object-cover transition-transform duration-300 hover:scale-105"
+                            className="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                           />
                         </div>
 
                         {/* Product Info */}
                         <div className="p-4">
-                          <CardTitle className="font-bold mb-1 line-clamp-1">
+                          <CardTitle className="font-display text-xl mb-1 line-clamp-1">
                             {name}
                           </CardTitle>
 
                           {roaster.companyName && (
-                            <p className="text-xs text-stone-500 dark:text-stone-400 mb-2">
+                            <p className="text-sm text-muted-foreground mb-2">
                               Roasted by{' '}
                               <span className="font-medium">
                                 {roaster.companyName}
@@ -234,10 +234,10 @@ export default async function Page({
                             </p>
                           )}
 
-                          <div className="flex items-center justify-between text-sm mt-2">
-                            <span>{item.category ?? 'Uncategorized'}</span>
+                          <div className="flex items-center justify-between text-sm mt-2 pt-3 border-t border-border">
+                            <span className="text-muted-foreground">{item.category ?? 'Uncategorized'}</span>
                             {minPrice !== null && (
-                              <span className="font-semibold">
+                              <span className="text-lg font-bold tabular-nums text-cherry">
                                 £{minPrice.toFixed(2)}
                               </span>
                             )}
@@ -246,7 +246,7 @@ export default async function Page({
                       </div>
                     </Link>
                   ) : (
-                    <p className="mt-4 text-sm text-gray-500 p-4">
+                    <p className="mt-4 text-sm text-muted-foreground p-4">
                       Missing product id.
                     </p>
                   )}

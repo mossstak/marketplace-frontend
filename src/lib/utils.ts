@@ -15,3 +15,13 @@ export function getWeeklyProductIndex(totalProducts: number): number {
 
   return currentWeek % totalProducts
 }
+/** Dialog `onOpenAutoFocus` handler: focus the first form field instead of the first button. */
+export function focusFirstField(e: Event) {
+  const field = (e.currentTarget as HTMLElement | null)?.querySelector<HTMLElement>(
+    'input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+  )
+  if (field) {
+    e.preventDefault()
+    field.focus()
+  }
+}

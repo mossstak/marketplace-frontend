@@ -3,6 +3,7 @@
 import axios from 'axios'
 import { useEffect, useMemo, useState } from 'react'
 import { api } from '@/api/api'
+import { ConfirmDialog } from '@/components/ui/alert-dialog'
 import { type AdminUser } from '@/types/user'
 
 type EditForm = {
@@ -16,6 +17,7 @@ type RoleFilter = 'ALL' | 'Seller' | 'Buyer'
 export default function ViewUsersPage() {
   const [users, setUsers] = useState<AdminUser[]>([])
   const [loading, setLoading] = useState(true)
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [activeFilter, setActiveFilter] = useState<RoleFilter>('ALL')
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -43,8 +45,6 @@ export default function ViewUsersPage() {
   }, [])
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this user? This cannot be undone.')) return
-
     try {
       await api.delete(`/User/delete/${id}`)
       setUsers((prev) => prev.filter((u) => u.id !== id))
@@ -78,28 +78,28 @@ export default function ViewUsersPage() {
     [users],
   )
 
-  if (loading) return <div className="p-6">Loading accounts...</div>
-  if (error) return <div className="p-6 text-red-500">{error}</div>
+  if (loading) return <div role="status" className="p-6 text-sm text-muted-foreground">Loading accounts…</div>
+  if (error) return <div className="p-6 text-destructive">{error}</div>
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Manage Accounts</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <h1 className="text-3xl sm:text-4xl text-foreground">Manage Accounts</h1>
+          <p className="text-sm text-muted-foreground mt-1">
             View, filter, edit, and remove marketplace user accounts.
           </p>
         </div>
 
         {/* Filter Pills */}
-        <div className="inline-flex rounded-lg bg-gray-900/60 p-1 border border-gray-700/50 self-start sm:self-auto">
+        <div className="inline-flex rounded-lg bg-card p-1 border border-border self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setActiveFilter('ALL')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
               activeFilter === 'ALL'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             All ({counts.all})
@@ -107,10 +107,10 @@ export default function ViewUsersPage() {
           <button
             type="button"
             onClick={() => setActiveFilter('Seller')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
               activeFilter === 'Seller'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Roasters ({counts.sellers})
@@ -118,10 +118,10 @@ export default function ViewUsersPage() {
           <button
             type="button"
             onClick={() => setActiveFilter('Buyer')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
               activeFilter === 'Buyer'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Buyers ({counts.buyers})
@@ -129,16 +129,16 @@ export default function ViewUsersPage() {
         </div>
       </div>
 
-      <div className="rounded-xl bg-gray-800/40 border border-gray-700/60 overflow-hidden">
+      <div className="rounded-xl bg-card border border-border overflow-hidden">
         {filteredUsers.length === 0 ? (
-          <p className="p-6 text-sm text-gray-400">
+          <p className="p-6 text-sm text-muted-foreground">
             No accounts found in this category.
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-700/60 text-left text-sm">
+            <table className="min-w-full divide-y divide-border text-left text-sm">
               <thead>
-                <tr className="border-b border-gray-700/60 text-gray-400 bg-gray-900/20">
+                <tr className="border-b border-border text-muted-foreground bg-card">
                   <th className="py-3 pl-6 pr-4 font-semibold">Name</th>
                   <th className="py-3 px-4 font-semibold">Email</th>
                   <th className="py-3 px-4 font-semibold">Company</th>
@@ -148,7 +148,7 @@ export default function ViewUsersPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-800/60">
+              <tbody className="divide-y divide-border">
                 {filteredUsers.map((u) =>
                   editingId === u.id ? (
                     <EditRow
@@ -160,41 +160,41 @@ export default function ViewUsersPage() {
                   ) : (
                     <tr
                       key={u.id}
-                      className="hover:bg-white/2 transition-colors"
+                      className="hover:bg-muted/50 transition-colors"
                     >
-                      <td className="py-3.5 pl-6 pr-4 font-medium text-white whitespace-nowrap">
+                      <td className="py-3.5 pl-6 pr-4 font-medium text-foreground whitespace-nowrap">
                         {u.firstName} {u.lastName}
                       </td>
-                      <td className="py-3.5 px-4 text-gray-300">{u.email}</td>
-                      <td className="py-3.5 px-4 text-gray-300">{u.companyName ?? '—'}</td>
+                      <td className="py-3.5 px-4 text-foreground">{u.email}</td>
+                      <td className="py-3.5 px-4 text-foreground">{u.companyName ?? '—'}</td>
                       <td className="py-3.5 px-4">
                         <div className="flex flex-wrap gap-1.5">
                           {u.roles && u.roles.length > 0 ? (
                             u.roles.map((role) => (
                               <span
                                 key={role}
-                                className="inline-flex items-center rounded-md bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-300 ring-1 ring-inset ring-gray-700"
+                                className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-foreground ring-1 ring-inset ring-border"
                               >
                                 {role}
                               </span>
                             ))
                           ) : (
-                            <span className="text-gray-500">—</span>
+                            <span className="text-muted-foreground">—</span>
                           )}
                         </div>
                       </td>
                       <td className="flex justify-around p-3">
                         <button
                           type="button"
-                          className="font-medium text-sky-400 hover:text-sky-300 transition-colors mr-3"
+                          className="font-medium text-cherry hover:text-cherry transition-colors mr-3"
                           onClick={() => setEditingId(u.id)}
                         >
                           Edit
                         </button>
                         <button
                           type="button"
-                          className="font-medium text-rose-400 hover:text-rose-300 transition-colors"
-                          onClick={() => handleDelete(u.id)}
+                          className="font-medium text-destructive hover:text-destructive transition-colors"
+                          onClick={() => setPendingDeleteId(u.id)}
                         >
                           Delete
                         </button>
@@ -207,6 +207,14 @@ export default function ViewUsersPage() {
           </div>
         )}
       </div>
+      <ConfirmDialog
+        open={pendingDeleteId !== null}
+        onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        title="Delete this user?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        onConfirm={() => pendingDeleteId && handleDelete(pendingDeleteId)}
+      />
     </div>
   )
 }
@@ -246,11 +254,11 @@ function EditRow({
   }
 
   return (
-    <tr className="bg-gray-900/50">
+    <tr className="bg-card">
       <td className="py-3 pl-6 pr-4 align-top">
         <div className="flex gap-2">
           <input
-            className="w-full rounded border border-gray-600 bg-gray-950 text-white px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="w-full rounded border border-border bg-card text-foreground px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
             value={form.firstName}
             onChange={(e) =>
               setForm((p) => ({ ...p, firstName: e.target.value }))
@@ -258,7 +266,7 @@ function EditRow({
             placeholder="First"
           />
           <input
-            className="w-full rounded border border-gray-600 bg-gray-950 text-white px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="w-full rounded border border-border bg-card text-foreground px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
             value={form.lastName}
             onChange={(e) =>
               setForm((p) => ({ ...p, lastName: e.target.value }))
@@ -269,12 +277,12 @@ function EditRow({
       </td>
       <td className="py-3 px-4 align-top">
         <input
-          className="w-full rounded border border-gray-600 bg-gray-950 text-white px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-amber-500"
+          className="w-full rounded border border-border bg-card text-foreground px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
           value={form.email}
           onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
           placeholder="Email"
         />
-        {err && <p className="text-rose-400 text-xs mt-1">{err}</p>}
+        {err && <p className="text-destructive text-sm mt-1">{err}</p>}
       </td>
       <td className="py-3 px-4 align-top">
         <div className="flex flex-wrap gap-1.5 pt-1">
@@ -282,20 +290,20 @@ function EditRow({
             user.roles.map((role) => (
               <span
                 key={role}
-                className="inline-flex items-center rounded-md bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-400 ring-1 ring-inset ring-gray-700"
+                className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground ring-1 ring-inset ring-border"
               >
                 {role}
               </span>
             ))
           ) : (
-            <span className="text-gray-500">—</span>
+            <span className="text-muted-foreground">—</span>
           )}
         </div>
       </td>
       <td className="flex justify-around p-3">
         <button
           type="button"
-          className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors mr-3 disabled:opacity-50"
+          className="text-success hover:text-success font-medium transition-colors mr-3 disabled:opacity-50"
           disabled={saving}
           onClick={handleSubmit}
         >
@@ -303,7 +311,7 @@ function EditRow({
         </button>
         <button
           type="button"
-          className="text-gray-400 hover:text-white font-medium transition-colors disabled:opacity-50"
+          className="text-muted-foreground hover:text-foreground font-medium transition-colors disabled:opacity-50"
           disabled={saving}
           onClick={onCancel}
         >

@@ -5,6 +5,8 @@ import axios from 'axios'
 import { api } from '@/api/api'
 import { saveAuth } from '@/auth/auth'
 import { X, Sparkles, Store, Building2, Globe, MapPin, Loader2, ArrowRight } from 'lucide-react'
+import { Dialog } from 'radix-ui'
+import { focusFirstField } from '@/lib/utils'
 
 type Props = {
   isOpen: boolean
@@ -37,6 +39,8 @@ export default function BecomeRoasterModal({
   const [error, setError] = useState<string | null>(null)
   const [statusStep, setStatusStep] = useState<string | null>(null)
 
+  // Escape is ignored while a submission is in flight so the flow cannot be interrupted midway
+
   if (!isOpen) return null
 
   const handleChange = (
@@ -62,7 +66,7 @@ export default function BecomeRoasterModal({
 
     try {
       setLoading(true)
-      setStatusStep('Creating your roaster profile...')
+      setStatusStep('Creating your roaster profile…')
 
       const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000'
 
@@ -87,7 +91,7 @@ export default function BecomeRoasterModal({
         localStorage.setItem('role', 'Seller')
       }
 
-      setStatusStep('Redirecting to Stripe Express onboarding...')
+      setStatusStep('Redirecting to Stripe Express onboarding…')
 
       // If onboardingUrl was returned directly from become-roaster
       if (res.data?.onboardingUrl) {
@@ -133,27 +137,27 @@ export default function BecomeRoasterModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div
-        className="bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="become-roaster-title"
+    <Dialog.Root open onOpenChange={(open) => !open && !loading && onClose()}>
+    <Dialog.Portal>
+    <Dialog.Overlay className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
+      <Dialog.Content
+        aria-describedby={undefined}
+        onOpenAutoFocus={focusFirstField}
+        onPointerDownOutside={(e) => e.preventDefault()}
+        className="bg-card border border-border rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-gray-800 bg-gray-900/80">
+        <div className="flex items-center justify-between p-5 border-b border-border bg-card">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-amber-400/20 text-amber-400 border border-amber-400/30">
-              <Store className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-cherry/10 text-cherry border border-cherry/30">
+              <Store className="size-5" />
             </div>
             <div>
-              <h2
-                id="become-roaster-title"
-                className="text-lg sm:text-xl font-bold text-white flex items-center gap-2"
+              <Dialog.Title className="text-lg sm:text-xl font-bold text-foreground flex items-center gap-2"
               >
-                Become a Roaster <Sparkles className="h-4 w-4 text-amber-400" />
-              </h2>
-              <p className="text-xs text-gray-400">
+                Become a Roaster <Sparkles className="size-4 text-cherry" />
+              </Dialog.Title>
+              <p className="text-sm text-muted-foreground">
                 Setup your coffee roastery profile and configure Stripe Connect payouts
               </p>
             </div>
@@ -162,36 +166,36 @@ export default function BecomeRoasterModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition disabled:opacity-50"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors disabled:opacity-50"
             aria-label="Close dialog"
           >
-            <X className="h-5 w-5" />
+            <X className="size-5" />
           </button>
         </div>
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4 flex-1">
           {error && (
-            <div className="p-3.5 rounded-xl border border-red-500/30 bg-red-950/40 text-red-300 text-xs sm:text-sm">
+            <div className="p-3.5 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive text-sm">
               {error}
             </div>
           )}
 
           {statusStep && (
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-950/40 text-amber-300 text-xs sm:text-sm flex items-center gap-2.5 animate-pulse">
-              <Loader2 className="h-4 w-4 animate-spin" />
+            <div className="p-3.5 rounded-xl border border-cherry/30 bg-cherry/10 text-cherry text-sm flex items-center gap-2.5 animate-pulse">
+              <Loader2 className="size-4 animate-spin" />
               <span>{statusStep}</span>
             </div>
           )}
 
           {/* Roastery Details */}
           <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5" /> Roastery Info
+            <p className="text-sm font-bold text-cherry flex items-center gap-1.5">
+              <Building2 className="size-3.5" /> Roastery Info
             </p>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Company / Roastery Name *
               </label>
               <input
@@ -201,13 +205,13 @@ export default function BecomeRoasterModal({
                 placeholder="e.g. Origin Roast Co."
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1 flex items-center gap-1">
-                <Globe className="h-3 w-3" /> Website URL (Optional)
+              <label className="block text-sm font-medium text-foreground mb-1 flex items-center gap-1">
+                <Globe className="size-3" /> Website URL (Optional)
               </label>
               <input
                 name="websiteUrl"
@@ -216,19 +220,19 @@ export default function BecomeRoasterModal({
                 onChange={handleChange}
                 placeholder="https://examplecoffee.com"
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
           </div>
 
           {/* Address Details */}
-          <div className="space-y-3 pt-2 border-t border-gray-800">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" /> Business Address
+          <div className="space-y-3 pt-2 border-t border-border">
+            <p className="text-sm font-bold text-cherry flex items-center gap-1.5">
+              <MapPin className="size-3.5" /> Business Address
             </p>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Address Line 1 *
               </label>
               <input
@@ -238,12 +242,12 @@ export default function BecomeRoasterModal({
                 placeholder="123 Roastery Way"
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Address Line 2 (Optional)
               </label>
               <input
@@ -252,13 +256,13 @@ export default function BecomeRoasterModal({
                 onChange={handleChange}
                 placeholder="Unit 4B"
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   City *
                 </label>
                 <input
@@ -268,11 +272,11 @@ export default function BecomeRoasterModal({
                   placeholder="London"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Postal Code *
                 </label>
                 <input
@@ -282,11 +286,11 @@ export default function BecomeRoasterModal({
                   placeholder="EC1A 1BB"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Country *
                 </label>
                 <input
@@ -296,13 +300,13 @@ export default function BecomeRoasterModal({
                   placeholder="United Kingdom"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-800/80 px-3.5 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-muted px-3.5 py-2 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
             </div>
           </div>
 
-          <div className="p-3 bg-amber-400/10 border border-amber-400/20 rounded-xl text-xs text-amber-200">
+          <div className="p-3 bg-cherry/10 border border-cherry/30 rounded-xl text-sm text-cherry">
             After registering your roastery, you will be redirected to Stripe&apos;s secure onboarding portal to connect your bank account and receive customer payouts.
           </div>
 
@@ -311,28 +315,30 @@ export default function BecomeRoasterModal({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-700 text-gray-300 hover:bg-gray-800 text-sm font-medium transition disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-border text-foreground hover:bg-accent text-sm font-medium transition disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 text-sm shadow-md transition disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 text-sm shadow-md transition disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Processing...
+                  <Loader2 className="size-4 animate-spin" /> Processing…
                 </>
               ) : (
                 <>
-                  Continue to Stripe Onboarding <ArrowRight className="h-4 w-4" />
+                  Continue to Stripe Onboarding <ArrowRight className="size-4" />
                 </>
               )}
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </Dialog.Content>
+    </Dialog.Overlay>
+    </Dialog.Portal>
+    </Dialog.Root>
   )
 }

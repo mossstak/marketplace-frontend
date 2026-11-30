@@ -29,7 +29,7 @@ export default async function Page({ params }: Props) {
         href="/blog"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="size-4" />
         Back to blog
       </Link>
 
@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
             {formatPostDate(post.publishedAt)}
           </time>
         </div>
-        <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+        <h1 className="mt-4 text-4xl sm:text-5xl text-foreground leading-tight break-words">
           {post.title}
         </h1>
       </header>
@@ -59,7 +59,7 @@ export default async function Page({ params }: Props) {
         />
       </div>
 
-      <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-foreground/90">
+      <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-foreground">
         {post.content.split('\n\n').map((paragraph, i) => (
           <p key={i}>{paragraph}</p>
         ))}

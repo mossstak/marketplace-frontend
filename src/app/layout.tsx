@@ -1,30 +1,31 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Fraunces, Plus_Jakarta_Sans} from 'next/font/google'
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Fraunces } from 'next/font/google'
 import Header from '@/components/Header'
 import ThemeProvider from '@/components/theme/theme-provider'
 import { CartProvider } from '@/context/CartContext'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const fontSans = Atkinson_Hyperlegible_Next({
   subsets: ['latin'],
+  variable: '--font-atkinson',
+  display: 'swap',
+  adjustFontFallback: false,
+  fallback: ['system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const fontDisplay = Fraunces({
   subsets: ['latin'],
-})
-
-const fontSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-fraunces',
+  axes: ['opsz'],
   display: 'swap',
 })
 
-const fontSerif = Fraunces({
+const fontMono = Atkinson_Hyperlegible_Mono({
   subsets: ['latin'],
-  variable: '--font-serif',
+  variable: '--font-atkinson-mono',
   display: 'swap',
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'Consolas', 'monospace'],
 })
 
 export const viewport: Viewport = {
@@ -33,7 +34,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Coffee Marketplace',
+  title: "Roaster's Market",
   description: 'Created By Mostak Khan',
 }
 
@@ -46,7 +47,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontSerif.variable}`}
+      className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
     >
       <body
         suppressHydrationWarning
@@ -54,9 +55,17 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <CartProvider>
-            <main className="main bg-secondary">
+            <a
+              href="#content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            >
+              Skip to main content
+            </a>
+            <main className="main bg-background">
               <Header />
-              {children}
+              <div id="content" tabIndex={-1} className="outline-none">
+                {children}
+              </div>
             </main>
           </CartProvider>
         </ThemeProvider>

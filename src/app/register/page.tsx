@@ -92,31 +92,31 @@ export default function RegisterPage() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
-      <div className="bg-white/80 dark:bg-zinc-900/80 shadow-md rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 sm:p-10">
+      <div className="bg-card shadow-xs rounded-xl border border-border p-6 sm:p-10">
         <header className="mb-6 sm:mb-8 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+          <h1 className="text-3xl sm:text-4xl text-foreground">
             Create your account
           </h1>
-          <p className="text-stone-600 dark:text-stone-400 mt-2 text-sm sm:text-base">
+          <p className="text-muted-foreground mt-2 text-sm sm:text-base">
             Join Roaster&apos;s Market to discover artisan single-origin coffees.
           </p>
         </header>
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 text-stone-900 dark:text-stone-100"
+          className="space-y-5 text-foreground"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="FirstName"
-                className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+                className="block text-sm font-medium text-foreground"
               >
                 First name
               </label>
               <input
                 id="FirstName"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-800 px-3.5 py-2.5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+                className="mt-1.5 w-full h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 name="FirstName"
                 value={form.FirstName}
                 onChange={updateField}
@@ -127,13 +127,13 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="LastName"
-                className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+                className="block text-sm font-medium text-foreground"
               >
                 Last name
               </label>
               <input
                 id="LastName"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-800 px-3.5 py-2.5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+                className="mt-1.5 w-full h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 name="LastName"
                 value={form.LastName}
                 onChange={updateField}
@@ -146,14 +146,14 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="Email"
-              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+              className="block text-sm font-medium text-foreground"
             >
               Email address
             </label>
             <input
               id="Email"
               type="email"
-              className="mt-1.5 w-full rounded-xl border border-stone-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-800 px-3.5 py-2.5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+              className="mt-1.5 w-full h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               name="Email"
               value={form.Email}
               onChange={updateField}
@@ -166,14 +166,14 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="Password"
-                className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+                className="block text-sm font-medium text-foreground"
               >
                 Password
               </label>
               <input
                 id="Password"
                 type="password"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-800 px-3.5 py-2.5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+                className="mt-1.5 w-full h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 name="Password"
                 value={form.Password}
                 onChange={updateField}
@@ -184,14 +184,14 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="ConfirmPassword"
-                className="block text-sm font-medium text-stone-700 dark:text-stone-300"
+                className="block text-sm font-medium text-foreground"
               >
                 Confirm password
               </label>
               <input
                 id="ConfirmPassword"
                 type="password"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-800 px-3.5 py-2.5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
+                className="mt-1.5 w-full h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 name="ConfirmPassword"
                 value={form.ConfirmPassword}
                 onChange={updateField}
@@ -205,8 +205,8 @@ export default function RegisterPage() {
             <div
               className={`rounded-xl px-4 py-3 text-sm border ${
                 isSuccess
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300'
+                  ? 'bg-success/10 border-success/30 text-success'
+                  : 'bg-destructive/10 border-destructive/30 text-destructive'
               }`}
             >
               <p>{message}</p>
@@ -214,7 +214,7 @@ export default function RegisterPage() {
                 <div className="mt-3">
                   <Link
                     href="/login"
-                    className="inline-flex items-center justify-center text-xs font-semibold px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500 transition"
+                    className="inline-flex h-10 items-center justify-center text-sm font-semibold px-4 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
                   >
                     Go to Login
                   </Link>
@@ -226,17 +226,17 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-stone-200 text-white dark:text-stone-900 font-semibold py-3 px-6 rounded-xl shadow transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-sm"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold h-11 px-6 text-base rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-sm"
           >
-            {submitting ? 'Creating account...' : 'Create account'}
+            {submitting ? 'Creating account…' : 'Create account'}
           </button>
 
-          <p className="text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400 pt-2">
+          <p className="text-center text-sm text-muted-foreground pt-2">
             Already have an account?{' '}
             <br/>
             <Link
               href="/login"
-              className="font-bold text-[12pt] text-amber-600 dark:text-amber-400 hover:underline"
+              className="font-semibold text-cherry underline-offset-4 hover:underline"
             >
               Log in
             </Link>

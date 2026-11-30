@@ -79,7 +79,7 @@ export default function BecomeRoasterPage() {
 
     try {
       setLoading(true)
-      setStatusStep('Creating roaster profile & assigning seller role...')
+      setStatusStep('Creating roaster profile & assigning seller role…')
 
       const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000'
 
@@ -103,7 +103,7 @@ export default function BecomeRoasterPage() {
         localStorage.setItem('role', 'Seller')
       }
 
-      setStatusStep('Redirecting to Stripe Express onboarding...')
+      setStatusStep('Redirecting to Stripe Express onboarding…')
 
       if (res.data?.onboardingUrl) {
         window.location.href = res.data.onboardingUrl
@@ -147,8 +147,8 @@ export default function BecomeRoasterPage() {
 
   if (initialLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center p-6 text-gray-400">
-        <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading roaster setup...
+      <div className="min-h-[60vh] flex items-center justify-center p-6 text-muted-foreground">
+        <Loader2 className="size-6 animate-spin mr-2" /> Loading roaster setup…
       </div>
     )
   }
@@ -157,45 +157,45 @@ export default function BecomeRoasterPage() {
     <div className="max-w-2xl mx-auto px-4 py-8 sm:py-14">
       <Link
         href="/buyer/dashboard"
-        className="inline-flex items-center gap-1.5 text-xs text-stone-400 hover:text-white transition mb-6"
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition mb-6"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to Buyer Dashboard
+        <ArrowLeft className="size-3.5" /> Back to Buyer Dashboard
       </Link>
 
-      <div className="bg-gray-800/90 border border-gray-700/90 rounded-2xl p-6 sm:p-10 shadow-xl space-y-6">
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6 sm:p-10 shadow-xs space-y-6">
         <header className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30">
-            <Store className="h-3.5 w-3.5" /> Roaster Onboarding
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cherry/10 text-cherry border border-cherry/30">
+            <Store className="size-3.5" /> Roaster Onboarding
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white">
+          <h1 className="text-3xl sm:text-4xl text-foreground">
             Become a Roaster
           </h1>
-          <p className="text-sm text-gray-300">
+          <p className="text-sm text-foreground">
             Set up your roastery profile to showcase single-origin beans, manage coffee listings, and receive direct customer payouts through Stripe Express.
           </p>
         </header>
 
         {error && (
-          <div className="p-4 rounded-xl border border-red-500/40 bg-red-950/40 text-red-300 text-sm">
+          <div className="p-4 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive text-sm">
             {error}
           </div>
         )}
 
         {statusStep && (
-          <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-950/40 text-amber-300 text-sm flex items-center gap-2.5 animate-pulse">
-            <Loader2 className="h-4 w-4 animate-spin" />
+          <div className="p-4 rounded-xl border border-cherry/30 bg-cherry/10 text-cherry text-sm flex items-center gap-2.5 animate-pulse">
+            <Loader2 className="size-4 animate-spin" />
             <span>{statusStep}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5 border-b border-gray-700 pb-2">
-              <Building2 className="h-4 w-4" /> Roastery Details
+            <h2 className="text-xl text-foreground flex items-center gap-2 border-b border-border pb-2">
+              <Building2 className="size-4" /> Roastery Details
             </h2>
 
             <div>
-              <label className="block text-sm font-medium text-gray-200 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Company / Brand Name *
               </label>
               <input
@@ -205,13 +205,13 @@ export default function BecomeRoasterPage() {
                 placeholder="e.g. Origin Roast Co."
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-200 mb-1 flex items-center gap-1.5">
-                <Globe className="h-3.5 w-3.5" /> Website URL (Optional)
+              <label className="block text-sm font-medium text-foreground mb-1 flex items-center gap-1.5">
+                <Globe className="size-3.5" /> Website URL (Optional)
               </label>
               <input
                 name="websiteUrl"
@@ -220,18 +220,18 @@ export default function BecomeRoasterPage() {
                 onChange={handleChange}
                 placeholder="https://originroast.com"
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
           </div>
 
           <div className="space-y-4 pt-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5 border-b border-gray-700 pb-2">
-              <MapPin className="h-4 w-4" /> Business Location & Address
+            <h2 className="text-xl text-foreground flex items-center gap-2 border-b border-border pb-2">
+              <MapPin className="size-4" /> Business Location & Address
             </h2>
 
             <div>
-              <label className="block text-sm font-medium text-gray-200 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Address Line 1 *
               </label>
               <input
@@ -241,12 +241,12 @@ export default function BecomeRoasterPage() {
                 placeholder="123 Roastery Lane"
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-200 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Address Line 2 (Optional)
               </label>
               <input
@@ -255,13 +255,13 @@ export default function BecomeRoasterPage() {
                 onChange={handleChange}
                 placeholder="Unit 2B"
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-sm font-medium text-gray-200 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   City *
                 </label>
                 <input
@@ -271,12 +271,12 @@ export default function BecomeRoasterPage() {
                   placeholder="London"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-200 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Postal Code *
                 </label>
                 <input
@@ -286,12 +286,12 @@ export default function BecomeRoasterPage() {
                   placeholder="EC1A 1BB"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-200 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Country *
                 </label>
                 <input
@@ -301,35 +301,35 @@ export default function BecomeRoasterPage() {
                   placeholder="United Kingdom"
                   required
                   disabled={loading}
-                  className="w-full rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2.5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-xs text-amber-200 leading-relaxed">
+          <div className="rounded-xl border border-cherry/30 bg-cherry/10 p-4 text-sm text-cherry leading-relaxed">
             After clicking continue, your roaster profile will be created and you will be redirected to Stripe Express to connect your bank account.
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
             <Link
               href="/buyer/dashboard"
-              className="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-gray-700 text-gray-300 hover:bg-gray-800 text-sm font-medium transition"
+              className="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-border text-foreground hover:bg-accent text-sm font-medium transition"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 text-sm shadow-md transition disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 text-sm shadow-md transition disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Setting Up...
+                  <Loader2 className="size-4 animate-spin" /> Setting Up...
                 </>
               ) : (
                 <>
-                  Continue to Stripe Onboarding <ArrowRight className="h-4 w-4" />
+                  Continue to Stripe Onboarding <ArrowRight className="size-4" />
                 </>
               )}
             </button>

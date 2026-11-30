@@ -11,16 +11,16 @@ const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (submitting) return
     setMessage('')
+    setSubmitting(true)
 
     try {
       const res = await api.post<any>('/User/login', { email, password })
-
-      console.log('LOGIN RESPONSE:', res.data)
-
       const token = res.data.token ?? res.data.Token
 
       const role =
@@ -36,37 +36,50 @@ const Login = () => {
 
       saveAuth(token, role, userId)
 
-      if (role === 'Admin') router.push('/admin/dashboard')
+      // Return to the page that sent the user here (same-origin paths only)
+      const next = new URLSearchParams(window.location.search).get('next')
+      if (next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) router.push(next)
+      else if (role === 'Admin') router.push('/admin/dashboard')
       else if (role === 'Seller') router.push('/seller/dashboard')
       else router.push('/buyer/dashboard')
     } catch (err: any) {
       const data = err?.response?.data
-      setMessage(typeof data === 'string' ? data : 'Login failed.')
+      const status = err?.response?.status
+      setMessage(
+        typeof data === 'string' && data
+          ? data
+          : status === 401 || status === 400
+            ? "That email and password don't match an account. Check them and try again."
+            : err?.message || 'Login failed. Please try again.',
+      )
+      setSubmitting(false)
     }
   }
 
   return (
     <div className="max-w-xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
-      <div className="bg-white/80 dark:bg-zinc-900/80 shadow-md rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 sm:p-10">
+      <div className="bg-card shadow-xs rounded-xl border border-border p-6 sm:p-10">
         <header className="mb-6 sm:mb-8 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+          <h1 className="text-3xl sm:text-4xl text-foreground">
             Login
           </h1>
         </header>
         <form
           onSubmit={onSubmit}
-          className="space-y-5 text-stone-900 dark:text-stone-100"
+          className="space-y-5 text-foreground"
         >
           {message && (
-            <div className="text-red-500 text-sm bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 p-3 rounded-lg whitespace-pre-wrap">
+            <div className="text-destructive text-sm bg-destructive/10 border border-destructive/30 p-3 rounded-lg whitespace-pre-wrap" role="alert">
               {message}
             </div>
           )}
 
           <div className="flex flex-col space-y-1.5">
-            <label className="font-semibold text-sm">Email</label>
+            <label htmlFor="login-email" className="font-semibold text-sm">Email</label>
             <input
-              className="w-full border rounded-lg p-2.5 border-black/40 dark:border-white/30 bg-white/80 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              id="login-email"
+              autoComplete="email"
+              className="w-full h-11 border rounded-md px-3 border-input bg-card text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
@@ -76,9 +89,11 @@ const Login = () => {
           </div>
 
           <div className="flex flex-col space-y-1.5">
-            <label className="font-semibold text-sm">Password</label>
+            <label htmlFor="login-password" className="font-semibold text-sm">Password</label>
             <input
-              className="w-full border rounded-lg p-2.5 border-black/40 dark:border-white/30 bg-white/80 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              id="login-password"
+              autoComplete="current-password"
+              className="w-full h-11 border rounded-md px-3 border-input bg-card text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
@@ -88,26 +103,27 @@ const Login = () => {
           </div>
 
           <button
-            className="w-full border rounded-lg p-2.5 cursor-pointer border-black bg-black text-white dark:bg-white dark:text-black font-semibold text-sm transition hover:opacity-90 active:scale-[0.99]"
+            className="w-full h-11 rounded-lg cursor-pointer bg-primary text-primary-foreground font-semibold text-base transition-colors hover:bg-primary/90 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
             type="submit"
+            disabled={submitting}
           >
-            Sign in
+            {submitting ? 'Signing in…' : 'Sign in'}
           </button>
-          <p className="text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400 pt-2">
+          <p className="text-center text-sm text-muted-foreground pt-2">
             Forgot your password?{' '}
             <Link
               href="/forgot-password"
-              className="font-bold text-[12pt] text-amber-600 dark:text-amber-400 hover:underline"
+              className="font-semibold text-cherry underline-offset-4 hover:underline"
             >
               Reset it here.
             </Link>
           </p>
 
-          <p className="text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400 pt-2">
-            Don't have an account?{' '}
+          <p className="text-center text-sm text-muted-foreground pt-2">
+            Don&apos;t have an account?{' '}
             <Link
               href="/register"
-              className="font-bold text-[12pt] text-amber-600 dark:text-amber-400 hover:underline"
+              className="font-semibold text-cherry underline-offset-4 hover:underline"
             >
               Register Here
             </Link>

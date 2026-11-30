@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { ArrowLeft } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import ProductDetailClient from '@/components/ProductDetailClient'
 import type { CartProduct } from '@/context/CartContext'
@@ -30,7 +31,7 @@ const formatList = (value?: string | string[] | null) => {
 const formatDate = (value?: string | null) => {
   if (!value) return 'N/A'
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString()
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 async function getJson<T>(url: string): Promise<T | null> {
@@ -106,21 +107,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Link
         href="/shop"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        &larr; Back to Products
+        <ArrowLeft aria-hidden="true" className="size-4" /> Back to Products
       </Link>
 
-      <div className="rounded-2xl border border-stone-300 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 p-6 sm:p-8 shadow-sm backdrop-blur-sm">
+      <div className="rounded-xl border border-border bg-card p-6 sm:p-8 shadow-xs">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Images Section */}
           <div className="space-y-4">
             {primaryImage ? (
               <div className="space-y-3">
-                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-stone-100 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700">
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted border border-border ">
                   <Image
                     src={primaryImage.url}
                     alt={cartProduct.productName}
@@ -136,7 +137,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     {images.map((img, index) => (
                       <div
                         key={img.key}
-                        className="relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-lg border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800"
+                        className="relative size-16 sm:h-20 sm:w-20 overflow-hidden rounded-lg border border-border bg-muted"
                       >
                         <Image
                           src={img.url}
@@ -151,7 +152,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 )}
               </div>
             ) : (
-              <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-stone-100 dark:bg-zinc-800 text-sm text-stone-400">
+              <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">
                 No images available
               </div>
             )}
@@ -163,81 +164,81 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {roasterHref && roaster?.companyName && (
                 <Link
                   href={roasterHref}
-                  className="inline-block text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:underline mb-1"
+                  className="inline-block text-sm font-semibold text-cherry underline-offset-4 hover:underline mb-2"
                 >
                   Roasted by {roaster.companyName}
                 </Link>
               )}
-              <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+              <h1 className="text-3xl sm:text-4xl text-foreground break-words">
                 {cartProduct.productName}
               </h1>
               {product.productDescription && (
-                <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                <p className="mt-3 max-w-prose text-base leading-relaxed text-muted-foreground text-pretty">
                   {product.productDescription}
                 </p>
               )}
             </div>
 
             {/* Coffee Attributes Grid */}
-            <div className="rounded-xl bg-stone-100/70 dark:bg-zinc-800/50 p-4 border border-stone-200 dark:border-zinc-800">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3">
+            <div className="rounded-xl bg-muted p-4 sm:p-5 border border-border">
+              <h2 className="text-xl text-foreground mb-4">
                 Coffee Profile
               </h2>
-              <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs sm:text-sm">
+              <div className="grid grid-cols-2 gap-y-4 gap-x-6 text-sm">
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Roast Level:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Roast Level</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.roastLevel ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Process:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Process</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.coffeeProcess ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Origin:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Origin</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.origin ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Region:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Region</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.region ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Altitude:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Altitude</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.altitude ? `${product.altitude} MASL` : 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Producer:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Producer</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.producer ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Varietal:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Varietal</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {product.varietal ?? 'N/A'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-stone-500 dark:text-stone-400">Roast Date:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                  <span className="block text-muted-foreground">Roast Date</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {formatDate(product.roastDate)}
                   </span>
                 </div>
               </div>
 
               {product.tastingNotes && (
-                <div className="mt-3 pt-3 border-t border-stone-200 dark:border-zinc-700/60 text-xs sm:text-sm">
-                  <span className="text-stone-500 dark:text-stone-400">Tasting Notes:</span>{' '}
-                  <span className="font-medium text-stone-800 dark:text-stone-200">
+                <div className="mt-4 pt-4 border-t border-border text-sm">
+                  <span className="block text-muted-foreground">Tasting Notes</span>
+                  <span className="block text-base font-semibold text-foreground">
                     {formatList(product.tastingNotes)}
                   </span>
                 </div>
@@ -245,7 +246,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             {/* Purchase / Variants Selector */}
-            <div className="pt-2 border-t border-stone-200 dark:border-zinc-800">
+            <div className="pt-2 border-t border-border">
               <ProductDetailClient
                 product={cartProduct}
                 variants={variantOptions}

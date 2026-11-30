@@ -55,71 +55,71 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="h-8 w-8 animate-spin text-amber-600 dark:text-amber-400" />
-        <p className="text-xs text-stone-500 font-medium">Loading your settings...</p>
+        <Loader2 className="size-8 animate-spin text-cherry " />
+        <p className="text-sm text-muted-foreground font-medium">Loading your settings…</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-stone-50/50 dark:bg-zinc-950/50 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-dvh bg-background py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Top Header & Navigation */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-cherry mb-1">
+              <Sparkles className="size-3.5" />
               <span>Account Preferences</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+            <h1 className="text-3xl sm:text-4xl text-foreground">
               Settings
             </h1>
-            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Manage your personal profile, custom avatar image, and account credentials.
             </p>
           </div>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition self-start sm:self-center"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition self-start sm:self-center"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="size-3.5" />
             Back to Marketplace
           </Link>
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 rounded-xl bg-red-500/10 border border-red-500/30 p-4 text-xs text-red-700 dark:text-red-400">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2 rounded-xl bg-destructive/10 border border-destructive/30 p-4 text-sm text-destructive">
+            <AlertCircle className="size-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 p-1.5 bg-stone-200/70 dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 w-fit">
+        <div className="flex items-center gap-2 p-1.5 bg-muted rounded-xl border border-border w-fit">
           <button
             type="button"
             onClick={() => setActiveTab('profile')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer ${
               activeTab === 'profile'
-                ? 'bg-white dark:bg-zinc-800 text-stone-950 dark:text-stone-100 shadow-xs'
-                : 'text-stone-600 dark:text-stone-400 hover:text-foreground'
+                ? 'bg-card text-foreground shadow-xs'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <User className="h-4 w-4" />
+            <User className="size-4" />
             Profile & Avatar
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('security')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer ${
               activeTab === 'security'
-                ? 'bg-white dark:bg-zinc-800 text-stone-950 dark:text-stone-100 shadow-xs'
-                : 'text-stone-600 dark:text-stone-400 hover:text-foreground'
+                ? 'bg-card text-foreground shadow-xs'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <Shield className="h-4 w-4" />
+            <Shield className="size-4" />
             Password & Security
           </button>
         </div>

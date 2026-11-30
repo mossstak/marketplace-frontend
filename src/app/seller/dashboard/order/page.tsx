@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { api } from '@/api/api'
@@ -21,6 +22,7 @@ export default function SellerDashboardOrderPage() {
 
   const [refundModal, setRefundModal] = useState<RefundModalState | null>(null)
   const [submittingRefund, setSubmittingRefund] = useState(false)
+  const [refundError, setRefundError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -106,20 +108,21 @@ export default function SellerDashboardOrderPage() {
         : parseFloat(refundModal.amount)
 
     if (isNaN(refundAmount) || refundAmount <= 0) {
-      alert('Please enter a valid refund amount.')
+      setRefundError('Please enter a valid refund amount.')
       return
     }
 
     if (refundAmount > maxRefund + 0.005) {
-      alert(`Refund amount cannot exceed £${maxRefund.toFixed(2)}.`)
+      setRefundError(`Refund amount cannot exceed £${maxRefund.toFixed(2)}.`)
       return
     }
 
     if (!refundModal.confirmed) {
-      alert('Please check the confirmation box to authorize this refund.')
+      setRefundError('Please check the confirmation box to authorize this refund.')
       return
     }
 
+    setRefundError(null)
     setSubmittingRefund(true)
     try {
       const res = await api.post(
@@ -160,23 +163,23 @@ export default function SellerDashboardOrderPage() {
         `Refund of £${refundAmount.toFixed(2)} processed successfully for Package #${refundModal.order.id}.`,
       )
     } catch (err: any) {
-      alert(err?.response?.data || err?.message || 'Failed to process refund.')
+      setRefundError(String(err?.response?.data || err?.message || 'Failed to process refund.'))
     } finally {
       setSubmittingRefund(false)
     }
   }
 
-  if (loading) return <p className="text-sm text-muted-foreground p-4">Loading orders...</p>
-  if (error) return <p className="text-sm text-red-700 dark:text-red-400 font-medium p-4">{error}</p>
+  if (loading) return <p role="status" className="text-sm text-muted-foreground p-6">Loading orders…</p>
+  if (error) return <p className="text-sm text-destructive font-medium p-4">{error}</p>
 
   return (
-    <div className="space-y-4 p-4 sm:p-6">
-      <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-        <Package className="h-5 w-5 text-amber-500" /> Incoming Customer Orders
-      </h2>
+    <div className="space-y-6">
+      <h1 className="text-3xl sm:text-4xl text-foreground flex items-center gap-2.5">
+        <Package className="size-7 text-cherry" aria-hidden="true" /> Incoming Customer Orders
+      </h1>
 
       {orders.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No orders received yet.</p>
+        <p className="text-sm text-muted-foreground">No orders received yet.{' '}<Link href="/seller/dashboard/view-products" className="font-medium text-cherry hover:underline">Review your products</Link></p>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
@@ -221,7 +224,11 @@ export default function SellerDashboardOrderPage() {
         <RefundModal
           modal={refundModal}
           submitting={submittingRefund}
-          onClose={() => setRefundModal(null)}
+          error={refundError}
+          onClose={() => {
+            setRefundModal(null)
+            setRefundError(null)
+          }}
           onSubmit={handleProcessRefund}
           onChange={setRefundModal}
         />

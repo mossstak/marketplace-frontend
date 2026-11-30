@@ -2,12 +2,15 @@
 
 import { useEffect, useState, useMemo } from 'react'
 import Link from 'next/link'
-import { X } from 'lucide-react'
+import { Coffee, X } from 'lucide-react'
 import { getUserId, getRole } from '@/auth/auth'
 import type { ProductDetails } from '@/types/product'
 import type { RoasterDetails } from '@/types/roaster'
 import CatalogFilters, { type SortOption } from '../components/CatalogFilters'
 import ProductGrid from '../components/ProductGrid'
+import Pagination from '../components/Pagination'
+
+const PAGE_SIZE = 12
 
 interface ShopCatalogProps {
   products: ProductDetails[]
@@ -45,6 +48,7 @@ export default function ShopCatalog({
   const [maxPriceInput, setMaxPriceInput] = useState<string>('')
   const [sortBy, setSortBy] = useState<SortOption>('default')
   const [showFiltersMobile, setShowFiltersMobile] = useState(false)
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
     setCurrentUserId(getUserId())
@@ -199,6 +203,19 @@ export default function ShopCatalog({
     }
   }, [filteredProducts, sortBy])
 
+  useEffect(() => {
+    setPage(1)
+  }, [sortedProducts])
+
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PAGE_SIZE))
+  const pageStart = (page - 1) * PAGE_SIZE
+  const pagedProducts = sortedProducts.slice(pageStart, pageStart + PAGE_SIZE)
+
+  const changePage = (next: number) => {
+    setPage(next)
+    document.getElementById('catalog-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const resetFilters = () => {
     setSelectedRoaster('All')
     setSelectedRoastLevel('All')
@@ -230,27 +247,30 @@ export default function ShopCatalog({
   ])
 
   return (
-    <div className="container mx-auto px-4 py-8 sm:p-12 max-w-7xl">
+    <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <h1 className="mb-8 text-4xl sm:text-5xl text-foreground border-b-2 border-foreground pb-4">
+        Coffee
+      </h1>
       {query && (
-        <div className="mb-6 flex items-center justify-between bg-stone-100 dark:bg-zinc-800/80 p-3.5 rounded-xl border border-stone-200 dark:border-zinc-700">
-          <p className="text-sm text-stone-700 dark:text-stone-300">
+        <div className="mb-6 flex items-center justify-between bg-muted p-3.5 rounded-xl border border-border">
+          <p className="text-sm text-foreground">
             Showing results for <span className="font-semibold text-foreground">"{query}"</span>
           </p>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 flex items-center gap-1 transition"
+            className="h-9 px-2 text-sm font-semibold text-cherry hover:underline flex items-center gap-1 transition"
           >
-            Clear Search <X className="h-3.5 w-3.5" />
+            Clear search <X aria-hidden="true" className="size-4" />
           </Link>
         </div>
       )}
 
-      {error && <p className="mt-4 text-red-500 text-center">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-destructive text-center">{error}</p>}
 
       {hiddenCount > 0 && (
-        <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 shadow-xs">
+        <div className="mb-6 rounded-xl border border-cherry/30 bg-cherry/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-foreground shadow-xs">
           <div className="flex items-center gap-2">
-            <span className="text-base">☕</span>
+            <Coffee aria-hidden="true" className="size-5 shrink-0 text-cherry" />
             <span>
               You are signed in as a roaster. <strong>{hiddenCount}</strong> of your own{' '}
               {hiddenCount === 1 ? 'coffee roast is' : 'coffee roasts are'} hidden from this buyer catalog.
@@ -258,7 +278,7 @@ export default function ShopCatalog({
           </div>
           <Link
             href="/seller/dashboard/view-products"
-            className="font-semibold text-amber-700 dark:text-amber-400 hover:underline shrink-0"
+            className="font-semibold text-cherry hover:underline shrink-0"
           >
             Manage your roasts in Dashboard &rarr;
           </Link>
@@ -292,20 +312,34 @@ export default function ShopCatalog({
       />
 
       {/* Catalog Counter */}
-      <div className="flex items-center justify-between text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-4 px-1">
-        <span>
-          Showing <strong className="text-foreground">{sortedProducts.length}</strong>{' '}
+      <div
+        id="catalog-results"
+        className="scroll-mt-24 flex items-center justify-between text-sm text-muted-foreground mb-4 px-1"
+      >
+        <p aria-live="polite" className="tabular-nums">
+          Showing{' '}
+          {sortedProducts.length > PAGE_SIZE && (
+            <>
+              <strong className="text-foreground">
+                {pageStart + 1}–{pageStart + pagedProducts.length}
+              </strong>{' '}
+              of{' '}
+            </>
+          )}
+          <strong className="text-foreground">{sortedProducts.length}</strong>{' '}
           {sortedProducts.length === 1 ? 'coffee roast' : 'coffee roasts'}
-        </span>
+        </p>
       </div>
 
       {/* Extracted Grid Component */}
       <ProductGrid
-        products={sortedProducts}
+        products={pagedProducts}
         roasterMap={roasterMap}
         error={error}
         onResetFilters={resetFilters}
       />
+
+      <Pagination page={page} totalPages={totalPages} onPageChange={changePage} />
     </div>
   )
 }

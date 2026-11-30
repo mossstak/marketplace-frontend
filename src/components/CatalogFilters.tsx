@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import type { RoasterDetails } from '@/types/roaster'
+import { COFFEE_PROCESSES } from '@/lib/coffee'
 
 export type SortOption =
   | 'default'
@@ -20,7 +21,7 @@ export type SortOption =
   | 'name-desc'
   | 'newest'
 
-const PROCESSES = ['Washed', 'Natural', 'Honey', 'Anaerobic'] as const
+const PROCESSES = COFFEE_PROCESSES
 
 interface CatalogFiltersProps {
   roasters: RoasterDetails[]
@@ -72,18 +73,20 @@ export default function CatalogFilters({
   resetFilters,
 }: CatalogFiltersProps) {
   return (
-    <div className="mb-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-4 shadow-xs backdrop-blur-xs">
+    <div className="mb-6 rounded-xl border border-border bg-card p-4 sm:p-5 shadow-xs">
       {/* Mobile Toggle */}
       <div className="flex sm:hidden items-center justify-between mb-2">
         <button
           type="button"
           onClick={() => setShowFiltersMobile((prev) => !prev)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-700 text-xs font-semibold bg-stone-50 dark:bg-zinc-800 text-foreground"
+          aria-expanded={showFiltersMobile}
+          aria-controls="catalog-filters"
+          className="flex h-10 items-center gap-2 px-4 rounded-lg border border-border text-sm font-semibold bg-secondary text-foreground hover:bg-accent"
         >
-          <SlidersHorizontal className="h-3.5 w-3.5" />
+          <SlidersHorizontal aria-hidden="true" className="size-4" />
           <span>Filters & Sort</span>
           {activeFilterCount > 0 && (
-            <span className="ml-1 inline-flex items-center justify-center rounded-full bg-amber-500 text-zinc-950 text-[10px] w-4 h-4 font-bold">
+            <span className="ml-1 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground text-xs min-w-5 h-5 px-1 font-bold tabular-nums">
               {activeFilterCount}
             </span>
           )}
@@ -93,29 +96,31 @@ export default function CatalogFilters({
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 flex items-center gap-1"
+            className="h-10 px-2 text-sm font-semibold text-cherry hover:underline flex items-center gap-1"
           >
-            <RotateCcw className="h-3 w-3" /> Reset
+            <RotateCcw aria-hidden="true" className="size-4" /> Reset
           </button>
         )}
       </div>
 
       {/* Dropdown Filters Toolbar */}
       <div
+        id="catalog-filters"
         className={`${
           showFiltersMobile ? 'flex' : 'hidden'
         } sm:flex flex-wrap items-center gap-3`}
       >
         {/* Roast Level */}
         <div className="flex-1 min-w-[140px] max-w-[180px]">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+          <label htmlFor="filter-roast-level" className="block text-sm font-semibold text-foreground mb-1">
             Roast Level
           </label>
           <div className="relative">
             <select
+              id="filter-roast-level"
               value={selectedRoastLevel}
               onChange={(e) => setSelectedRoastLevel(e.target.value)}
-              className="w-full appearance-none rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-3 py-2 pr-8 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full appearance-none h-10 rounded-lg border border-input bg-card px-3 pr-9 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="All">All Roast Levels</option>
               {availableRoastLevels.map((level) => (
@@ -124,20 +129,21 @@ export default function CatalogFilters({
                 </option>
               ))}
             </select>
-            <Flame className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-stone-400 pointer-events-none" />
+            <Flame aria-hidden="true" className="absolute right-3 top-3 size-4 text-muted-foreground pointer-events-none" />
           </div>
         </div>
 
         {/* Roaster */}
         <div className="flex-1 min-w-[150px] max-w-[220px]">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+          <label htmlFor="filter-roaster" className="block text-sm font-semibold text-foreground mb-1">
             Roaster
           </label>
           <div className="relative">
             <select
+              id="filter-roaster"
               value={selectedRoaster}
               onChange={(e) => setSelectedRoaster(e.target.value)}
-              className="w-full appearance-none rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-3 py-2 pr-8 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full appearance-none h-10 rounded-lg border border-input bg-card px-3 pr-9 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="All">All Roasters</option>
               {roasters
@@ -148,20 +154,21 @@ export default function CatalogFilters({
                   </option>
                 ))}
             </select>
-            <Store className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-stone-400 pointer-events-none" />
+            <Store aria-hidden="true" className="absolute right-3 top-3 size-4 text-muted-foreground pointer-events-none" />
           </div>
         </div>
 
         {/* Coffee Process */}
         <div className="flex-1 min-w-[140px] max-w-[180px]">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+          <label htmlFor="filter-process" className="block text-sm font-semibold text-foreground mb-1">
             Process
           </label>
           <div className="relative">
             <select
+              id="filter-process"
               value={selectedProcess}
               onChange={(e) => setSelectedProcess(e.target.value)}
-              className="w-full appearance-none rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-3 py-2 pr-8 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full appearance-none h-10 rounded-lg border border-input bg-card px-3 pr-9 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="All">All Processes</option>
               {PROCESSES.map((proc) => (
@@ -170,21 +177,22 @@ export default function CatalogFilters({
                 </option>
               ))}
             </select>
-            <Sparkles className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-stone-400 pointer-events-none" />
+            <Sparkles aria-hidden="true" className="absolute right-3 top-3 size-4 text-muted-foreground pointer-events-none" />
           </div>
         </div>
 
         {/* Origin */}
         {availableOrigins.length > 0 && (
           <div className="flex-1 min-w-[140px] max-w-[180px]">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+            <label htmlFor="filter-origin" className="block text-sm font-semibold text-foreground mb-1">
               Origin
             </label>
             <div className="relative">
               <select
-                value={selectedOrigin}
+                id="filter-origin"
+              value={selectedOrigin}
                 onChange={(e) => setSelectedOrigin(e.target.value)}
-                className="w-full appearance-none rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-3 py-2 pr-8 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full appearance-none h-10 rounded-lg border border-input bg-card px-3 pr-9 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="All">All Origins</option>
                 {availableOrigins.map((orig) => (
@@ -193,14 +201,14 @@ export default function CatalogFilters({
                   </option>
                 ))}
               </select>
-              <Globe className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-stone-400 pointer-events-none" />
+              <Globe aria-hidden="true" className="absolute right-3 top-3 size-4 text-muted-foreground pointer-events-none" />
             </div>
           </div>
         )}
 
         {/* Price Inputs */}
-        <div className="flex-1 min-w-[170px] max-w-[210px]">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+        <div className="flex-1 min-w-[180px] max-w-[220px]">
+          <label htmlFor="filter-price-min" className="block text-sm font-semibold text-foreground mb-1">
             Price Range (£)
           </label>
           <div className="flex items-center gap-1.5">
@@ -209,33 +217,39 @@ export default function CatalogFilters({
               min="0"
               step="1"
               placeholder="Min"
+              inputMode="decimal"
+              id="filter-price-min"
               value={minPriceInput}
               onChange={(e) => setMinPriceInput(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-2.5 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full h-10 rounded-lg border border-input bg-card px-3 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             />
-            <span className="text-stone-400 text-xs">-</span>
+            <span aria-hidden="true" className="text-muted-foreground text-sm">–</span>
             <input
               type="number"
               min="0"
               step="1"
               placeholder="Max"
+              inputMode="decimal"
+              id="filter-price-max"
+              aria-label="Maximum price"
               value={maxPriceInput}
               onChange={(e) => setMaxPriceInput(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-2.5 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full h-10 rounded-lg border border-input bg-card px-3 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </div>
         </div>
 
         {/* Sort By */}
         <div className="flex-1 min-w-[150px] max-w-[200px] ml-auto">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
+          <label htmlFor="filter-sort-by" className="block text-sm font-semibold text-foreground mb-1">
             Sort By
           </label>
           <div className="relative">
             <select
+              id="filter-sort-by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full appearance-none rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 px-3 py-2 pr-8 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full appearance-none h-10 rounded-lg border border-input bg-card px-3 pr-9 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="default">Featured (Default)</option>
               <option value="price-asc">Price: Low to High</option>
@@ -244,74 +258,74 @@ export default function CatalogFilters({
               <option value="name-desc">Name: Z to A</option>
               <option value="newest">Newest Roast</option>
             </select>
-            <ArrowUpDown className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-stone-400 pointer-events-none" />
+            <ArrowUpDown aria-hidden="true" className="absolute right-3 top-3 size-4 text-muted-foreground pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Active Filter Pills */}
       {activeFilterCount > 0 && (
-        <div className="mt-4 pt-3 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-stone-500 dark:text-stone-400 font-medium">Active Filters:</span>
+        <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground font-semibold">Active filters:</span>
 
           {selectedRoastLevel !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Roast Level: <strong>{selectedRoastLevel}</strong>
               <button
                 type="button"
                 onClick={() => setSelectedRoastLevel('All')}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Remove roast level filter"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
 
           {selectedRoaster !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Roaster: <strong>{roasterMap.get(selectedRoaster) ?? selectedRoaster}</strong>
               <button
                 type="button"
                 onClick={() => setSelectedRoaster('All')}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Remove roaster filter"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
 
           {selectedProcess !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Process: <strong>{selectedProcess}</strong>
               <button
                 type="button"
                 onClick={() => setSelectedProcess('All')}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Remove process filter"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
 
           {selectedOrigin !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Origin: <strong>{selectedOrigin}</strong>
               <button
                 type="button"
                 onClick={() => setSelectedOrigin('All')}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Remove origin filter"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
 
           {(minPriceInput || maxPriceInput) && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Price: <strong>{minPriceInput ? `£${minPriceInput}` : '£0'} - {maxPriceInput ? `£${maxPriceInput}` : 'Any'}</strong>
               <button
                 type="button"
@@ -319,24 +333,24 @@ export default function CatalogFilters({
                   setMinPriceInput('')
                   setMaxPriceInput('')
                 }}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Remove price filter"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
 
           {sortBy !== 'default' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-stone-800 dark:text-stone-200">
+            <span className="inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full bg-muted border border-border text-foreground">
               Sorted
               <button
                 type="button"
                 onClick={() => setSortBy('default')}
-                className="hover:text-red-500 ml-0.5"
+                className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full hover:bg-destructive/10 hover:text-destructive"
                 aria-label="Reset sort"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="size-3.5" />
               </button>
             </span>
           )}
@@ -344,9 +358,9 @@ export default function CatalogFilters({
           <button
             type="button"
             onClick={resetFilters}
-            className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+            className="ml-auto inline-flex h-8 items-center gap-1 text-sm font-semibold text-cherry hover:underline"
           >
-            <RotateCcw className="h-3 w-3" /> Clear all
+            <RotateCcw aria-hidden="true" className="size-4" /> Clear all
           </button>
         </div>
       )}

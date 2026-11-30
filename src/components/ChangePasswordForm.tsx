@@ -98,16 +98,16 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
   }
 
   return (
-    <div className={`bg-card my-6 sm:my-10 mx-auto max-w-2xl w-[calc(100%-2rem)] sm:w-full text-card-foreground rounded-xl border border-border shadow-sm dark:bg-zinc-900 ${className}`}>
+    <div className={`bg-card my-6 sm:my-10 mx-auto max-w-2xl w-[calc(100%-2rem)] sm:w-full text-card-foreground rounded-xl border border-border shadow-sm ${className}`}>
       {/* Header */}
       <div className="border-b border-border px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
-            <KeyRound className="h-5 w-5" />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+            <KeyRound className="size-5" />
           </div>
           <div>
             <h2 className="text-lg font-semibold tracking-tight text-foreground">Change Password</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Update your password to keep your account secure.
             </p>
           </div>
@@ -118,16 +118,16 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
       <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
         {/* Success Alert */}
         {successMessage && (
-          <div className="flex items-center gap-2.5 rounded-lg border border-green-200 bg-green-50 p-3.5 text-sm text-green-800 dark:border-green-900/40 dark:bg-green-950/40 dark:text-green-300">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-lg border border-success/30 bg-success/10 p-3.5 text-sm text-success">
+            <CheckCircle2 className="size-4 shrink-0" />
             <span>{successMessage}</span>
           </div>
         )}
 
         {/* Error Alert */}
         {errorMessage && (
-          <div className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-300">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5 text-sm text-destructive">
+            <AlertCircle className="size-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -136,13 +136,13 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
         <div className="space-y-1.5">
           <label
             htmlFor="currentPassword"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+            className="block text-sm font-medium text-foreground"
           >
             Current Password
           </label>
           <div className="relative">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
-              <Lock className="h-4 w-4" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
+              <Lock className="size-4" />
             </div>
             <input
               id="currentPassword"
@@ -152,15 +152,15 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Enter current password"
               disabled={loading}
-              className="w-full rounded-lg border border-gray-300 bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-gray-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-white dark:focus:ring-white"
+              className="w-full rounded-lg border border-border bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring "
             />
             <button
               type="button"
               onClick={() => setShowCurrentPassword((prev) => !prev)}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
             >
-              {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showCurrentPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
           </div>
         </div>
@@ -169,13 +169,13 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
         <div className="space-y-1.5">
           <label
             htmlFor="newPassword"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+            className="block text-sm font-medium text-foreground"
           >
             New Password
           </label>
           <div className="relative">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
-              <Lock className="h-4 w-4" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
+              <Lock className="size-4" />
             </div>
             <input
               id="newPassword"
@@ -185,15 +185,15 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Enter new password"
               disabled={loading}
-              className="w-full rounded-lg border border-gray-300 bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-gray-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-white dark:focus:ring-white"
+              className="w-full rounded-lg border border-border bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring "
             />
             <button
               type="button"
               onClick={() => setShowNewPassword((prev) => !prev)}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               aria-label={showNewPassword ? 'Hide password' : 'Show password'}
             >
-              {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
           </div>
         </div>
@@ -202,13 +202,13 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
         <div className="space-y-1.5">
           <label
             htmlFor="confirmPassword"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+            className="block text-sm font-medium text-foreground"
           >
             Confirm New Password
           </label>
           <div className="relative">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
-              <ShieldCheck className="h-4 w-4" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
+              <ShieldCheck className="size-4" />
             </div>
             <input
               id="confirmPassword"
@@ -218,35 +218,35 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
               disabled={loading}
-              className="w-full rounded-lg border border-gray-300 bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-gray-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-white dark:focus:ring-white"
+              className="w-full rounded-lg border border-border bg-background py-2.5 pr-10 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring "
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword((prev) => !prev)}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
             >
-              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showConfirmPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
           </div>
         </div>
 
         {/* Password Requirements Guidance Box */}
-        <div className="rounded-lg bg-gray-50 p-4 dark:bg-zinc-800/60">
-          <p className="text-xs font-semibold text-gray-700 uppercase tracking-wider dark:text-gray-300">
+        <div className="rounded-lg bg-muted p-4">
+          <p className="text-sm font-semibold text-foreground">
             Password requirements:
           </p>
-          <ul className="mt-2 space-y-1 text-xs text-gray-600 dark:text-gray-400">
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-gray-400" />
+              <span className="size-1.5 rounded-full bg-muted-foreground" />
               Minimum 6 characters long
             </li>
             <li className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-gray-400" />
+              <span className="size-1.5 rounded-full bg-muted-foreground" />
               At least one uppercase and one lowercase letter
             </li>
             <li className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-gray-400" />
+              <span className="size-1.5 rounded-full bg-muted-foreground" />
               At least one number or special character
             </li>
           </ul>
@@ -258,17 +258,17 @@ export default function ChangePasswordForm({ className = '', onSuccess }: Change
             type="button"
             onClick={handleClear}
             disabled={loading}
-            className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-300 dark:hover:bg-zinc-800"
+            className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50"
           >
             Clear
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center gap-2 rounded-lg bg-black px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800 disabled:opacity-70 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+            className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:opacity-70 "
           >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {loading ? 'Updating...' : 'Update Password'}
+            {loading && <Loader2 className="size-4 animate-spin" />}
+            {loading ? 'Updating…' : 'Update Password'}
           </button>
         </div>
       </form>

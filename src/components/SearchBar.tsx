@@ -33,25 +33,31 @@ export default function SearchBar() {
   return (
     <form
       onSubmit={handleSearch}
+      role="search"
       className="relative w-full max-w-xs sm:max-w-sm"
     >
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-black/50" />
+      <label htmlFor="site-search" className="sr-only">
+        Search coffees, origins or roasters
+      </label>
+      <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
 
       <input
-        type="text"
+        id="site-search"
+        type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search Origins, Roaster..."
-        className="w-full h-10 rounded-full bg-background border border-foreground/15 pl-9 pr-8 py-1.5 text-xs sm:text-sm text-black placeholder-black/50 dark:placeholder-white/75 focus:outline-none focus:ring-2 focus:ring-amber-300 transition"
+        placeholder="Search coffees, roasters…"
+        className="w-full h-10 rounded-full bg-card border border-input pl-9 pr-10 py-1.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition [&::-webkit-search-cancel-button]:hidden"
       />
 
       {query && (
         <button
           type="button"
           onClick={handleClear}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
+          aria-label="Clear search"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex size-7 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-accent"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="size-4" />
         </button>
       )}
     </form>

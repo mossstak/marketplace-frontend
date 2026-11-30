@@ -60,7 +60,7 @@ export function NewUploadPicker({ imageFiles, imageError, onFilesChange }: NewUp
                   <Image
                     src={previews[index]}
                     alt={file.name}
-                    className="h-10 w-10 rounded-md object-cover border border-border shrink-0"
+                    className="size-10 rounded-md object-cover border border-border shrink-0"
                     width={40}
                     height={40}
                   />
@@ -72,7 +72,7 @@ export function NewUploadPicker({ imageFiles, imageError, onFilesChange }: NewUp
         </div>
       )}
 
-      {imageError && <div className="text-sm font-medium text-red-700 dark:text-red-400">{imageError}</div>}
+      {imageError && <div className="text-sm font-medium text-destructive">{imageError}</div>}
     </div>
   )
 }

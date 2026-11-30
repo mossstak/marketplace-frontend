@@ -4,9 +4,9 @@ import Link from 'next/link'
 
 export default function EditProductsPage() {
   return (
-    <div className="border border-border p-6 rounded-2xl bg-card text-card-foreground shadow-xs max-w-2xl space-y-4">
+    <div className="border border-border p-6 rounded-xl bg-card text-card-foreground shadow-xs max-w-2xl space-y-4">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-1">Edit Products</h1>
+        <h1 className="text-3xl sm:text-4xl text-foreground mb-1">Edit Products</h1>
         <p className="text-sm text-muted-foreground">
           To edit an existing product, please select the product from your products list.
         </p>

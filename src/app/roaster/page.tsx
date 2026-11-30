@@ -29,33 +29,33 @@ function slugify(input: string) {
 export default async function Page() {
   const { roasters, error } = await getRoasters()
   return (
-    <div className="container mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <h1 className="text-3xl font-bold text-center">Roasters</h1>
-      {error && <p className="mt-4 text-red-500 text-center">{error}</p>}
+    <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <h1 className="text-4xl sm:text-5xl text-foreground border-b-2 border-foreground pb-4">Roasters</h1>
+      {error && <p className="mt-4 text-destructive text-center">{error}</p>}
       {!error && roasters.length === 0 && (
-        <p className="mt-4 text-center text-stone-500">No Roasters Yet.</p>
+        <p className="mt-4 text-center text-muted-foreground">No roasters yet.{' '}<Link href="/become-roaster" className="font-medium text-cherry hover:underline">Become the first roaster</Link></p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {roasters.map((roaster) => {
           const roasterId = roaster.userId
           const name = roaster.companyName || 'Unnamed Roaster'
           return (
             <div
-              className="w-full max-w-sm rounded-xl border border-gray-300 dark:border-zinc-700 bg-white/50 dark:bg-zinc-900/50 p-6 flex flex-col justify-between shadow-sm transition hover:shadow-md"
+              className="w-full rounded-lg border border-border bg-card p-6 flex flex-col justify-between transition-colors hover:border-foreground/40"
               key={roasterId ?? name}
             >
               <div>
-                <h2 className="font-bold text-lg text-center text-zinc-900 dark:text-zinc-100">{name}</h2>
+                <h2 className="text-xl text-foreground">{name}</h2>
                 {(roaster.city || roaster.country) && (
-                  <p className="text-xs text-center text-stone-500 dark:text-stone-400 mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     {[roaster.city, roaster.country].filter(Boolean).join(', ')}
                   </p>
                 )}
               </div>
-              <div className="mt-6 text-center">
+              <div className="mt-6 pt-4 border-t border-dashed border-border">
                 <Link
                   href={`/roaster/${roasterId}__${slugify(name)}`}
-                  className="inline-block text-sm font-medium text-blue-600 dark:text-amber-300 underline hover:no-underline"
+                  className="inline-block text-sm font-semibold text-cherry underline underline-offset-4 hover:no-underline"
                 >
                   View details
                 </Link>

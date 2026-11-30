@@ -29,11 +29,11 @@ export function UploadedImageGallery({
       </h4>
       {loading && (
         <p className="text-xs text-muted-foreground">
-          Loading previous uploads...
+          Loading previous uploads…
         </p>
       )}
       {error && (
-        <p className="text-sm font-medium text-red-700 dark:text-red-400">
+        <p className="text-sm font-medium text-destructive">
           {error}
         </p>
       )}
@@ -55,7 +55,7 @@ export function UploadedImageGallery({
                 tabIndex={0}
                 className={`group flex cursor-pointer flex-col gap-2 rounded-xl border p-2.5 text-xs transition select-none ${
                   selected
-                    ? 'border-amber-600 dark:border-amber-400 bg-amber-500/15 text-foreground ring-1 ring-amber-500/40 shadow-xs'
+                    ? 'border-cherry/30 bg-cherry/10 text-foreground ring-1 ring-ring shadow-xs'
                     : 'border-border bg-card hover:bg-muted/60 text-foreground shadow-2xs'
                 } ${isDeleting ? 'opacity-40 pointer-events-none' : ''}`}
                 onClick={() => onToggle(img.id)}
@@ -80,7 +80,7 @@ export function UploadedImageGallery({
                       type="button"
                       aria-label="Delete image"
                       /* Added pointer-events-none when invisible so clicks on the image corner don't hit it */
-                      className="absolute top-1 right-1 z-10 p-1.5 rounded-md bg-black/70 hover:bg-red-600 text-white opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition focus:opacity-100 focus:pointer-events-auto cursor-pointer"
+                      className="absolute top-1 right-1 z-10 p-1.5 rounded-md bg-black/70 hover:bg-destructive/90 text-white opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition focus:opacity-100 focus:pointer-events-auto cursor-pointer"
                       onClick={(e) => {
                         e.stopPropagation() // Prevents triggering card onToggle
                         onDelete(img.id)
@@ -88,7 +88,7 @@ export function UploadedImageGallery({
                       disabled={isDeleting}
                     >
                       <svg
-                        className="w-3.5 h-3.5"
+                        className="size-3.5"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -110,7 +110,7 @@ export function UploadedImageGallery({
                     checked={selected}
                     readOnly
                     tabIndex={-1}
-                    className="rounded border-input text-amber-600 focus:ring-amber-500 accent-amber-600 pointer-events-none"
+                    className="rounded border-input text-cherry focus:ring-ring accent-amber-600 pointer-events-none"
                   />
                   <span>Use this image</span>
                 </div>

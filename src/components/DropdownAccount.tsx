@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Coffee, ShoppingCart } from 'lucide-react'
 import { api } from '../api/api'
 import { getRole } from '../auth/auth'
 import { useRouter, usePathname } from 'next/navigation'
@@ -24,7 +24,7 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
   const [open, setOpen] = useState(false)
   const [details, setDetails] = useState<MyDetails | null>(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string>('')
+  const [, setError] = useState<string>('')
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const role = getRole()
   const dashboardHref =
@@ -84,12 +84,15 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
   if (loading) {
     return (
       <div className="flex items-center gap-2 rounded-full p-2 animate-pulse">
-        <div className="w-8 h-8 rounded-full bg-gray-400/40" />
-        <span className="hidden sm:block text-xs opacity-70">Loading...</span>
+        <div className="size-8 rounded-full bg-muted" />
+        <span className="hidden sm:block text-sm opacity-70">Loading…</span>
       </div>
     )
   }
-  if (error || !details) return null
+  // If the profile fails to load, keep the menu (and Log out) reachable with a generic label
+  const displayName = details
+    ? `${details.firstName ?? ''} ${details.lastName ?? ''}`.trim() || 'Account'
+    : 'Account'
 
   return (
     <div ref={wrapperRef} className="relative">
@@ -98,27 +101,28 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full p-1.5 hover:bg-stone-200/50 dark:hover:bg-zinc-800/60 transition"
+        aria-label={`Account menu for ${displayName}`}
+        className="flex items-center gap-2 rounded-full p-1.5 hover:bg-accent transition"
       >
-        {details.profileImageUrl ? (
+        {details?.profileImageUrl ? (
           <Image
             src={details.profileImageUrl}
             width={34}
             height={34}
-            className="rounded-full object-cover w-8 h-8 ring-2 ring-amber-500/40"
-            alt={`${details.firstName || 'User'}'s avatar`}
+            className="rounded-full object-cover size-8 ring-2 ring-ring"
+            alt=""
           />
         ) : (
-          <div className="w-8 h-8 rounded-full bg-linear-to-br from-amber-600 to-amber-900 text-white flex items-center justify-center font-bold text-xs shadow-xs ring-1 ring-white/20">
-            {details.firstName?.[0]?.toUpperCase() || 'U'}
-            {details.lastName?.[0]?.toUpperCase() || ''}
+          <div className="size-8 rounded-full bg-cherry text-background flex items-center justify-center font-bold text-xs shadow-xs ring-1 ring-white/20">
+            {details?.firstName?.[0]?.toUpperCase() || 'U'}
+            {details?.lastName?.[0]?.toUpperCase() || ''}
           </div>
         )}
-        <p className="hidden sm:block text-xs font-medium">
-          {details.firstName} {details.lastName}
+        <p className="hidden sm:block max-w-40 truncate text-sm font-medium">
+          {displayName}
         </p>
         <ChevronDown
-          className={`h-3.5 w-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`size-3.5 opacity-70 transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
@@ -136,15 +140,19 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
                   : '/roaster/dashboard'
               }
               role="menuitem"
-              className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 mb-1 transition"
+              className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold bg-cherry/10 text-cherry hover:bg-cherry/15 mb-1 transition"
               onClick={() => setOpen(false)}
             >
-              <span>
-                {pathname.startsWith('/seller') ||
-                pathname.startsWith('/roaster/dashboard')
-                  ? '🛒 Buyer Dashboard'
-                  : '☕ Roaster Dashboard'}
-              </span>
+              {pathname.startsWith('/seller') ||
+              pathname.startsWith('/roaster/dashboard') ? (
+                <span className="inline-flex items-center gap-2">
+                  <ShoppingCart aria-hidden="true" className="size-4" /> Buyer Dashboard
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  <Coffee aria-hidden="true" className="size-4" /> Roaster Dashboard
+                </span>
+              )}
             </Link>
           )}
 
@@ -152,7 +160,7 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
             <Link
               href="/admin/blog"
               role="menuitem"
-              className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-xs font-medium"
+              className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-sm font-medium"
               onClick={() => setOpen(false)}
             >
               Blog Setting
@@ -162,7 +170,7 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
           <Link
             href={dashboardHref}
             role="menuitem"
-            className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-xs font-medium"
+            className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-sm font-medium"
             onClick={() => setOpen(false)}
           >
             Dashboard
@@ -171,7 +179,7 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
           <Link
             href="/settings"
             role="menuitem"
-            className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-xs font-medium"
+            className="block rounded-lg px-3 py-2 hover:bg-muted text-foreground transition text-sm font-medium"
             onClick={() => setOpen(false)}
           >
             Settings
@@ -180,7 +188,7 @@ const DropdownAccount = ({ logout }: DropdownAccountProps) => {
           <button
             type="button"
             role="menuitem"
-            className="block w-full rounded-lg px-3 py-2 text-left hover:bg-muted text-destructive hover:text-destructive transition text-xs font-medium cursor-pointer"
+            className="block w-full rounded-lg px-3 py-2 text-left hover:bg-muted text-destructive hover:text-destructive transition text-sm font-medium cursor-pointer"
             onClick={logout}
           >
             Logout

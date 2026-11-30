@@ -7,9 +7,86 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-geist-mono);
+  /* Typography — see design-system/roasters-market/MASTER.md */
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-stencil: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --color-cherry: var(--cherry);
+  --color-crema: var(--crema);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-stone-50: #faf7f2;
+  --color-stone-100: #f3ede4;
+  --color-stone-200: #e6ddd1;
+  --color-stone-300: #d2c5b6;
+  --color-stone-400: #a8998a;
+  --color-stone-500: #73655a;
+  --color-stone-600: #5c4f45;
+  --color-stone-700: #45392f;
+  --color-stone-800: #2e241d;
+  --color-stone-900: #221a15;
+  --color-stone-950: #17110d;
+  --color-zinc-50: #faf7f2;
+  --color-zinc-100: #f3ede4;
+  --color-zinc-200: #e6ddd1;
+  --color-zinc-300: #d2c5b6;
+  --color-zinc-400: #a8998a;
+  --color-zinc-500: #73655a;
+  --color-zinc-600: #5c4f45;
+  --color-zinc-700: #45392f;
+  --color-zinc-800: #2e241d;
+  --color-zinc-900: #221a15;
+  --color-zinc-950: #17110d;
+  --color-gray-50: #faf7f2;
+  --color-gray-100: #f3ede4;
+  --color-gray-200: #e6ddd1;
+  --color-gray-300: #d2c5b6;
+  --color-gray-400: #a8998a;
+  --color-gray-500: #73655a;
+  --color-gray-600: #5c4f45;
+  --color-gray-700: #45392f;
+  --color-gray-800: #2e241d;
+  --color-gray-900: #221a15;
+  --color-gray-950: #17110d;
+  --color-neutral-50: #faf7f2;
+  --color-neutral-100: #f3ede4;
+  --color-neutral-200: #e6ddd1;
+  --color-neutral-300: #d2c5b6;
+  --color-neutral-400: #a8998a;
+  --color-neutral-500: #73655a;
+  --color-neutral-600: #5c4f45;
+  --color-neutral-700: #45392f;
+  --color-neutral-800: #2e241d;
+  --color-neutral-900: #221a15;
+  --color-neutral-950: #17110d;
+  --color-slate-50: #faf7f2;
+  --color-slate-100: #f3ede4;
+  --color-slate-200: #e6ddd1;
+  --color-slate-300: #d2c5b6;
+  --color-slate-400: #a8998a;
+  --color-slate-500: #73655a;
+  --color-slate-600: #5c4f45;
+  --color-slate-700: #45392f;
+  --color-slate-800: #2e241d;
+  --color-slate-900: #221a15;
+  --color-slate-950: #17110d;
+  /* Status fills that carry white text: darkened to keep >= 4.5:1 */
+  --color-emerald-500: #047857;
+  --color-emerald-600: #047857;
+  --color-emerald-700: #065f46;
+  --shadow-xs: 0 1px 0 rgb(36 26 19 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(36 26 19 / 0.07);
+  --shadow-md: 0 4px 12px -4px rgb(36 26 19 / 0.12);
+  --shadow-lg: 0 12px 28px -12px rgb(36 26 19 / 0.18);
+  --shadow-xl: 0 20px 40px -16px rgb(36 26 19 / 0.22);
+  --shadow-2xl: 0 28px 56px -20px rgb(36 26 19 / 0.3);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,106 +126,176 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
-  /* Clean, crisp canvas */
-  --background: #ffffff; 
-  --foreground: #18181b;
+  /* Crema (light) */
+  --background: #faf7f2;
+  --foreground: #241a13;
 
-  /* Elevated card surfaces */
   --card: #ffffff;
-  --card-foreground: #18181b;
+  --card-foreground: #241a13;
   --popover: #ffffff;
-  --popover-foreground: #18181b;
+  --popover-foreground: #241a13;
 
-  /* Brand Accents - Rich Artisan Coffee Roast */
-  --primary: #3c1e14; /* Deep espresso roast */
+  --primary: #3b2416; /* Espresso */
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f4; /* Clean warm off-white */
-  --secondary-foreground: #18181b;
-  --muted: #f5f5f4;
-  --muted-foreground: #57534e; /* High contrast stone-600 */
-  --accent: #f5f5f4;
-  --accent-foreground: #18181b;
-  --destructive: #dc2626;
+  --secondary: #f3ede4;
+  --secondary-foreground: #241a13;
+  --muted: #f1eae0;
+  --muted-foreground: #5c4f45;
+  --accent: #ede3d6;
+  --accent-foreground: #241a13;
+  --destructive: #b3261e;
+  --success: #2e6b3f;
+  --warning: #8a5300;
 
-  /* Crisp dividers & inputs */
-  --border: #e7e5e4;
-  --input: #e7e5e4;
-  --ring: #78350f;
+  --cherry: #a1301f; /* Coffee cherry */
+  --crema: #8a5a14;
 
-  /* Charts */
-  --chart-1: #78350f;
-  --chart-2: #b45309;
-  --chart-3: #15803d;
-  --chart-4: #a16207;
-  --chart-5: #3c1e14;
+  --border: #ddd2c4;
+  --input: #8f7f71;
+  --ring: #a1301f;
 
-  /* Sidebar */
-  --sidebar: #fafaf9;
-  --sidebar-foreground: #18181b;
-  --sidebar-primary: #3c1e14;
+  --chart-1: #a1301f;
+  --chart-2: #8a5a14;
+  --chart-3: #5c4f45;
+  --chart-4: #3b2416;
+  --chart-5: #a8998a;
+
+  --sidebar: #f3ede4;
+  --sidebar-foreground: #241a13;
+  --sidebar-primary: #3b2416;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f5f4;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e7e5e4;
-  --sidebar-ring: #78350f;
+  --sidebar-accent: #ede3d6;
+  --sidebar-accent-foreground: #241a13;
+  --sidebar-border: #ddd2c4;
+  --sidebar-ring: #a1301f;
 }
 
 .dark {
-  /* Rich deep dark roast canvas */
-  --background: #12100e;
-  --foreground: #fafaf9;
+  /* Roasted (dark) */
+  --background: #17110d;
+  --foreground: #f5efe7;
 
-  /* Roasted Bean surfaces */
-  --card: #1c1917;
-  --card-foreground: #fafaf9;
-  --popover: #1c1917;
-  --popover-foreground: #fafaf9;
+  --card: #221a15;
+  --card-foreground: #f5efe7;
+  --popover: #221a15;
+  --popover-foreground: #f5efe7;
 
-  /* Primary & Crema highlights */
-  --primary: #e08c4e; /* Warm golden toasted caramel */
-  --primary-foreground: #12100e;
-  --secondary: #292524;
-  --secondary-foreground: #fafaf9;
-  --muted: #292524;
-  --muted-foreground: #a8a29e; /* High contrast stone-400 */
-  --accent: #292524;
-  --accent-foreground: #fafaf9;
-  --destructive: #ef4444;
+  --primary: #f0dcc4; /* Latte */
+  --primary-foreground: #17110d;
+  --secondary: #17110d;
+  --secondary-foreground: #f5efe7;
+  --muted: #2e241d;
+  --muted-foreground: #c4b5a6;
+  --accent: #352a22;
+  --accent-foreground: #f5efe7;
+  --destructive: #f28b82;
+  --success: #86c99a;
+  --warning: #e9b860;
 
-  /* Clean boundaries */
-  --border: #292524;
-  --input: #292524;
-  --ring: #e08c4e;
+  --cherry: #f2896b;
+  --crema: #e2b565;
 
-  /* Charts */
-  --chart-1: #e08c4e;
-  --chart-2: #f59e0b;
-  --chart-3: #4ade80;
-  --chart-4: #fbbf24;
-  --chart-5: #a8a29e;
+  --border: #43362c;
+  --input: #7a6a5c;
+  --ring: #f2896b;
 
-  /* Sidebar */
-  --sidebar: #181513;
-  --sidebar-foreground: #fafaf9;
-  --sidebar-primary: #e08c4e;
-  --sidebar-primary-foreground: #12100e;
-  --sidebar-accent: #292524;
-  --sidebar-accent-foreground: #fafaf9;
-  --sidebar-border: #292524;
-  --sidebar-ring: #e08c4e;
+  --chart-1: #f2896b;
+  --chart-2: #e2b565;
+  --chart-3: #c4b5a6;
+  --chart-4: #f0dcc4;
+  --chart-5: #73655a;
+
+  --sidebar: #1d1612;
+  --sidebar-foreground: #f5efe7;
+  --sidebar-primary: #f0dcc4;
+  --sidebar-primary-foreground: #17110d;
+  --sidebar-accent: #352a22;
+  --sidebar-accent-foreground: #f5efe7;
+  --sidebar-border: #43362c;
+  --sidebar-ring: #f2896b;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground transition-colors duration-200;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--cherry);
+    color: var(--background);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  table,
+  input,
+  output,
+  data,
+  time {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  thead th {
+    font-family: var(--font-atkinson), ui-sans-serif, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+  }
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    accent-color: var(--cherry);
   }
 
   .main {
-    @apply min-h-screen w-full bg-background text-foreground transition-colors duration-200;
+    @apply min-h-dvh w-full bg-background text-foreground transition-colors duration-200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

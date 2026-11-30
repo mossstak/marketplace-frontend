@@ -61,12 +61,12 @@ const ResetPasswordContent = () => {
   if (!email || !token) {
     return (
       <div className="text-center space-y-4">
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-red-700 dark:text-red-300 text-sm">
+        <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm">
           Missing reset token or email. Please check the URL in your email or request a new reset link.
         </div>
         <Link
           href="/forgot-password"
-          className="inline-block font-semibold text-sm text-amber-600 dark:text-amber-400 hover:underline"
+          className="inline-block font-semibold text-sm text-cherry hover:underline"
         >
           Request new reset link
         </Link>
@@ -75,15 +75,15 @@ const ResetPasswordContent = () => {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 text-stone-900 dark:text-stone-100">
+    <form onSubmit={onSubmit} className="space-y-5 text-foreground">
       {status === 'error' && (
-        <div className="text-red-500 text-sm bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 p-3 rounded-lg">
+        <div className="text-destructive text-sm bg-destructive/10 border border-destructive/30 p-3 rounded-lg">
           {message}
         </div>
       )}
 
       {status === 'success' && (
-        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-300 text-sm">
+        <div className="p-4 rounded-xl bg-success/10 border border-success/30 text-success text-sm">
           {message} Redirecting to login...
         </div>
       )}
@@ -91,7 +91,7 @@ const ResetPasswordContent = () => {
       <div className="flex flex-col space-y-1.5">
         <label className="font-semibold text-sm">New Password</label>
         <input
-          className="w-full border rounded-lg p-2.5 border-black/40 dark:border-white/30 bg-white/80 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          className="w-full h-11 border rounded-md px-3 border-input bg-card text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           type="password"
@@ -104,7 +104,7 @@ const ResetPasswordContent = () => {
       <div className="flex flex-col space-y-1.5">
         <label className="font-semibold text-sm">Confirm New Password</label>
         <input
-          className="w-full border rounded-lg p-2.5 border-black/40 dark:border-white/30 bg-white/80 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          className="w-full h-11 border rounded-md px-3 border-input bg-card text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           type="password"
@@ -115,11 +115,11 @@ const ResetPasswordContent = () => {
       </div>
 
       <button
-        className="w-full border rounded-lg p-2.5 cursor-pointer border-black bg-black text-white dark:bg-white dark:text-black font-semibold text-sm transition hover:opacity-90 active:scale-[0.99] disabled:opacity-50"
+        className="w-full h-11 rounded-lg cursor-pointer bg-primary text-primary-foreground font-semibold text-base transition-colors hover:bg-primary/90 active:scale-[0.99] disabled:opacity-50"
         type="submit"
         disabled={status === 'loading' || status === 'success'}
       >
-        {status === 'loading' ? 'Saving Password...' : 'Save New Password'}
+        {status === 'loading' ? 'Saving Password…' : 'Save New Password'}
       </button>
     </form>
   )
@@ -128,16 +128,16 @@ const ResetPasswordContent = () => {
 const ResetPasswordPage = () => {
   return (
     <div className="max-w-xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
-      <div className="bg-white/80 dark:bg-zinc-900/80 shadow-md rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 sm:p-10">
+      <div className="bg-card shadow-xs rounded-xl border border-border p-6 sm:p-10">
         <header className="mb-6 sm:mb-8 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+          <h1 className="text-3xl sm:text-4xl text-foreground">
             Create New Password
           </h1>
-          <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+          <p className="mt-2 text-sm text-muted-foreground text-pretty">
             Choose a secure password with at least 8 characters.
           </p>
         </header>
-        <Suspense fallback={<div className="text-center py-4">Loading reset form...</div>}>
+        <Suspense fallback={<div className="text-center py-4">Loading reset form…</div>}>
           <ResetPasswordContent />
         </Suspense>
       </div>

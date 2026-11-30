@@ -34,27 +34,27 @@ const ForgotPasswordPage = () => {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
-      <div className="bg-white/80 dark:bg-zinc-900/80 shadow-md rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 sm:p-10">
+      <div className="bg-card shadow-xs rounded-xl border border-border p-6 sm:p-10">
         <header className="mb-6 sm:mb-8 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+          <h1 className="text-3xl sm:text-4xl text-foreground">
             Forgot Password
           </h1>
-          <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+          <p className="mt-2 text-sm text-muted-foreground text-pretty">
             Enter your email address and we will send you a link to reset your password.
           </p>
         </header>
 
         {status === 'success' ? (
           <div className="space-y-6 text-center">
-            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-300 text-sm">
+            <div className="p-4 rounded-xl bg-success/10 border border-success/30 text-success text-sm">
               {message}
             </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="text-xs text-muted-foreground">
               Check your inbox (or backend terminal logs during testing) for the reset URL.
             </p>
             <Link
               href="/login"
-              className="inline-block font-semibold text-sm text-amber-600 dark:text-amber-400 hover:underline"
+              className="inline-block font-semibold text-sm text-cherry hover:underline"
             >
               Return to Login
             </Link>
@@ -62,10 +62,10 @@ const ForgotPasswordPage = () => {
         ) : (
           <form
             onSubmit={onSubmit}
-            className="space-y-5 text-stone-900 dark:text-stone-100"
+            className="space-y-5 text-foreground"
           >
             {status === 'error' && (
-              <div className="text-red-500 text-sm bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 p-3 rounded-lg">
+              <div className="text-destructive text-sm bg-destructive/10 border border-destructive/30 p-3 rounded-lg">
                 {message}
               </div>
             )}
@@ -73,7 +73,7 @@ const ForgotPasswordPage = () => {
             <div className="flex flex-col space-y-1.5">
               <label className="font-semibold text-sm">Email Address</label>
               <input
-                className="w-full border rounded-lg p-2.5 border-black/40 dark:border-white/30 bg-white/80 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="w-full h-11 border rounded-md px-3 border-input bg-card text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 type="email"
@@ -84,18 +84,18 @@ const ForgotPasswordPage = () => {
             </div>
 
             <button
-              className="w-full border rounded-lg p-2.5 cursor-pointer border-black bg-black text-white dark:bg-white dark:text-black font-semibold text-sm transition hover:opacity-90 active:scale-[0.99] disabled:opacity-50"
+              className="w-full h-11 rounded-lg cursor-pointer bg-primary text-primary-foreground font-semibold text-base transition-colors hover:bg-primary/90 active:scale-[0.99] disabled:opacity-50"
               type="submit"
               disabled={status === 'loading'}
             >
-              {status === 'loading' ? 'Sending Link...' : 'Send Reset Link'}
+              {status === 'loading' ? 'Sending Link…' : 'Send Reset Link'}
             </button>
 
-            <p className="text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400 pt-2">
+            <p className="text-center text-sm text-muted-foreground pt-2">
               Remembered your password?{' '}
               <Link
                 href="/login"
-                className="font-medium text-amber-600 dark:text-amber-400 hover:underline"
+                className="font-medium text-cherry hover:underline"
               >
                 Sign in here.
               </Link>
