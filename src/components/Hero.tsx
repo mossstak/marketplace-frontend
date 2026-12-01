@@ -100,21 +100,21 @@ const Hero = () => {
             beans freshly roasted to order.
           </p>
 
-          <div className="mt-8 flex md:flex-wrap gap-3">
+          <div className="mt-8 flex flex-col md:flex-row md:flex-wrap gap-3">
             <Link
               href="/shop"
-              className="group inline-flex h-11 items-center justify-center rounded-lg px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
+              className="group inline-flex h-11 items-center justify-center px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
             >
-              <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
+              <span className="relative border-b-3 border-black md:border-none after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
                 View All Products
               </span>
             </Link>
 
             <Link
               href="/roaster"
-              className="group inline-flex h-11 items-center justify-center rounded-lg px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
+              className="group inline-flex h-11 items-center justify-center px-5 text-base font-medium text-foreground transition-colors active:translate-y-px"
             >
-              <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
+              <span className="relative border-b-3 border-black md:border-none after:absolute after:-bottom-0.5 after:left-0 after:h-1 after:w-full after:origin-left after:scale-x-0 after:bg-cherry after:transition-transform after:duration-200 group-hover:after:scale-x-100">
                 Explore roasters
               </span>
             </Link>
